@@ -1,0 +1,2099 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#EFE6D2" />
+  <title>榫卯登天 · 一榫一卯叠出千年</title>
+  <!-- === [SECTION 1: CSS DESIGN TOKENS & STYLES] === -->
+  <style>
+:root { --paper:#F0E7D4; --paper-deep:#E5D8BC; --paper-card:#F7F1E3; --ink:#29221D; --ink-mid:rgba(41,34,29,.70); --ink-soft:rgba(41,34,29,.34); --ink-line:rgba(41,34,29,.15); --zhu:#B63229; --zhu-dark:#882019; --shiqing:#1E5B74; --shilv:#38856A; --jin:#C89F2B; --jin-glow:#FFE188; --zhe:#8C5837; --dai:#384658; --shi:#9A9387; --col:#8C5837; --paint:#D8B884; --roof:#5A5C57; --font-title:"STKaiti","KaiTi","Kaiti SC","BiauKai","楷体",serif; --font-body:"Songti SC","STSong","SimSun","Noto Serif CJK SC","宋体",serif; }
+* { box-sizing:border-box; -webkit-tap-highlight-color:rgba(0,0,0,0); }
+html, body { margin:0; padding:0; width:100%; height:100%; overflow:hidden; }
+body { background:#171411; color:var(--ink); font-family:var(--font-body); -webkit-font-smoothing:antialiased; -webkit-user-select:none; user-select:none; }
+#app { position:fixed; top:0; right:0; bottom:0; left:0; display:flex; align-items:center; justify-content:center; overflow:hidden; background-color:#15110E; background-image:radial-gradient(ellipse at 22% 16%,rgba(255,216,154,.085) 0%,rgba(255,206,138,.03) 34%,transparent 66%),repeating-linear-gradient(126deg,rgba(255,224,172,.009) 0,rgba(255,224,172,.014) 26px,transparent 44px,transparent 96px),repeating-linear-gradient(0deg,rgba(255,235,205,.010) 0,rgba(255,235,205,.010) 1px,transparent 1px,transparent 9px),radial-gradient(ellipse at 50% 48%,#2B2119 0%,#19130F 58%,#0E0B09 100%); }
+
+/* 宋画立轴画框、桌面八字挂绳与熟绢锦绫装裱 */
+.frame { position:relative; width:92vw; max-width:416px; height:90vh; max-height:764px; margin-top:10px; display:flex; flex-direction:column; box-shadow:0 28px 72px rgba(0,0,0,.72),0 4px 18px rgba(0,0,0,.45); }
+.scroll-hanger { position:absolute; top:-28px; left:50%; width:160px; height:30px; margin-left:-80px; pointer-events:none; z-index:35; }
+.rod { flex:0 0 13px; height:13px; width:104%; margin-left:-2%; position:relative; border-radius:6px; background:linear-gradient(to bottom,#7E573D 0%,#4F3322 44%,#26160E 100%); box-shadow:0 3px 10px rgba(0,0,0,.58),inset 0 1px 0 rgba(255,232,190,.30); z-index:40; }
+.rod::before, .rod::after { content:""; position:absolute; top:50%; width:16px; height:16px; margin-top:-8px; border-radius:50%; background:radial-gradient(circle at 32% 28%,#FAF0C6 0%,#CFA434 52%,#765710 100%); box-shadow:0 1px 4px rgba(0,0,0,.58),inset 0 0 0 1px rgba(255,244,200,.42); }
+.rod::before { left:-5px; }
+.rod::after { right:-5px; }
+.paper { position:relative; flex:1 1 auto; min-height:0; overflow:hidden; background-color:var(--paper); background-image:radial-gradient(circle at 8% 6%,rgba(138,102,58,.15) 0%,transparent 34%),radial-gradient(circle at 92% 10%,rgba(138,102,58,.13) 0%,transparent 32%),radial-gradient(circle at 10% 94%,rgba(124,90,48,.14) 0%,transparent 36%),radial-gradient(ellipse at 50% 38%,rgba(255,252,244,.42) 0%,rgba(218,198,162,.15) 70%,rgba(122,94,58,.24) 100%),repeating-linear-gradient(17deg,rgba(78,58,36,.016) 0,rgba(78,58,36,.016) 1px,transparent 1px,transparent 5px),repeating-linear-gradient(73deg,rgba(255,250,238,.025) 0,rgba(255,250,238,.025) 1px,transparent 1px,transparent 7px),repeating-linear-gradient(0deg,rgba(41,34,29,.022) 0,rgba(41,34,29,.022) 1px,transparent 1px,transparent 3px),repeating-linear-gradient(90deg,rgba(41,34,29,.015) 0,rgba(41,34,29,.015) 1px,transparent 1px,transparent 5px); }
+.paper::after { content:""; position:absolute; top:6px; right:6px; bottom:6px; left:6px; z-index:25; border:1px solid rgba(152,122,76,.32); box-shadow:inset 0 0 0 3px rgba(226,214,190,.22),inset 0 0 0 4px rgba(152,122,76,.18),inset 0 0 34px rgba(68,46,24,.14); pointer-events:none; }
+.brocade-corners { position:absolute; top:6px; right:6px; bottom:6px; left:6px; z-index:26; pointer-events:none; }
+.corner-orn { position:absolute; width:22px; height:22px; stroke:rgba(146,112,62,.46); fill:none; stroke-width:1.15; }
+.corner-orn.tl { top:2px; left:2px; }
+.corner-orn.tr { top:2px; right:2px; transform:scaleX(-1); }
+.corner-orn.bl { bottom:2px; left:2px; transform:scaleY(-1); }
+.corner-orn.br { bottom:2px; right:2px; transform:scale(-1,-1); }
+.screen { position:absolute; top:0; right:0; bottom:0; left:0; opacity:0; visibility:hidden; transition:opacity .38s ease; }
+.screen.is-active { opacity:1; visibility:visible; }
+
+/* 首页：宋人水墨烟岚 · 计白当黑立轴构图 */
+#screenTitle { display:flex; flex-direction:column; align-items:center; justify-content:space-between; padding-bottom:24px; background-color:#F2EBDC; background-image:radial-gradient(ellipse at 72% 24%,rgba(36,42,46,.07) 0%,transparent 52%),radial-gradient(ellipse at 20% 62%,rgba(36,42,46,.06) 0%,transparent 46%),radial-gradient(ellipse at 50% 48%,rgba(255,253,247,.55) 0%,rgba(222,210,186,.18) 74%,rgba(86,74,56,.20) 100%); }
+.title-top-bar { position:absolute; top:16px; right:16px; z-index:8; }
+.title-ink-scene { position:absolute; top:0; right:0; bottom:0; left:0; width:100%; height:100%; display:block; pointer-events:none; z-index:1; }
+.title-ink-mist { animation:inkMistFloat 13s ease-in-out infinite alternate; }
+.title-ink-mist.m2 { animation-duration:17s; animation-direction:alternate-reverse; }
+.title-ink-geese { animation:inkGeeseDrift 18s ease-in-out infinite alternate; }
+.title-corner-stamp { position:absolute; left:16px; bottom:16px; z-index:4; width:22px; padding:3px 2px; border:1px solid rgba(182,50,41,.48); border-radius:1px; color:rgba(182,50,41,.62); font-family:var(--font-title); font-size:9.5px; line-height:1.15; text-align:center; writing-mode:vertical-rl; -webkit-writing-mode:vertical-rl; letter-spacing:1px; pointer-events:none; }
+.title-main { position:relative; z-index:4; align-self:flex-start; margin-top:6.2vh; margin-left:12.5%; }
+.title-row { display:flex; align-items:flex-start; justify-content:flex-start; }
+.title-col-left { position:relative; display:flex; flex-direction:column; align-items:center; }
+.title-big { margin:0; padding:0; flex:none; font-family:var(--font-title); font-weight:600; font-size:50px; line-height:1.04; letter-spacing:.20em; color:#1E1B18; writing-mode:vertical-rl; -webkit-writing-mode:vertical-rl; white-space:nowrap; text-shadow:0 0 1px rgba(30,27,24,.28),0 2px 10px rgba(245,239,226,.85); cursor:default; }
+.title-sub-wrap { display:flex; flex-direction:column; align-items:center; margin-left:13px; margin-top:8px; }
+.title-sub-row { display:flex; align-items:flex-start; }
+.title-sub-line { display:block; width:1px; height:48px; background:linear-gradient(to bottom,transparent,rgba(36,40,42,.38),transparent); margin-right:9px; margin-top:2px; }
+.title-sub { font-family:var(--font-body); font-size:12px; line-height:1; letter-spacing:.34em; color:rgba(34,36,38,.72); writing-mode:vertical-rl; -webkit-writing-mode:vertical-rl; white-space:nowrap; }
+.title-leisure-seal { margin-top:10px; margin-left:8px; padding:3px 3px 2px; border:1.4px solid var(--zhu); border-radius:1.5px; background:rgba(182,50,41,.08); color:var(--zhu); font-family:var(--font-title); font-size:10px; font-weight:600; line-height:1.12; letter-spacing:1px; writing-mode:vertical-rl; -webkit-writing-mode:vertical-rl; opacity:.9; }
+.title-actions { position:relative; z-index:5; display:flex; flex-direction:column; align-items:center; margin-bottom:3.6vh; }
+
+/* 博物馆题签 / 雕印按钮（去厚塑料手游壳） */
+.seal-btn { position:relative; display:block; width:192px; height:46px; padding:0; border:1.5px solid var(--zhu-dark); border-radius:3px; background:linear-gradient(to bottom,#C3392F 0%,#A92921 100%); color:#FBF4E6; font-family:var(--font-title); font-size:20px; font-weight:600; letter-spacing:.22em; text-indent:.22em; cursor:pointer; outline:none; -webkit-appearance:none; touch-action:manipulation; box-shadow:0 4px 14px rgba(136,32,25,.30),inset 0 1px 0 rgba(255,236,216,.28); transition:transform .12s ease,box-shadow .12s ease; }
+.seal-btn::after { content:""; position:absolute; top:3px; right:3px; bottom:3px; left:3px; border:1px solid rgba(251,244,230,.46); border-radius:1px; pointer-events:none; }
+.seal-btn:active { transform:translateY(1px) scale(.98); box-shadow:0 2px 6px rgba(136,32,25,.28); }
+.paper-btn { position:relative; display:inline-block; margin:0; padding:8px 22px; border:1px solid rgba(41,34,29,.42); border-radius:2px; background:rgba(247,241,227,.86); color:var(--ink); font-family:var(--font-body); font-size:13.5px; letter-spacing:.16em; text-indent:.16em; cursor:pointer; outline:none; -webkit-appearance:none; touch-action:manipulation; box-shadow:0 2px 8px rgba(41,34,29,.08),inset 0 0 0 2px rgba(247,241,227,.7),inset 0 0 0 3px rgba(41,34,29,.12); transition:transform .12s ease,background .15s ease; }
+.paper-btn:active { transform:translateY(1px) scale(.98); background:var(--paper-deep); }
+#btnCodex { margin-top:13px; }
+.title-best { margin:12px 0 0; min-height:18px; padding:2px 10px; border-radius:2px; background:rgba(240,231,212,.72); font-size:12px; letter-spacing:.10em; color:var(--ink-mid); text-align:center; }
+.title-best.is-hidden { visibility:hidden; }
+.judge-bar { position:relative; z-index:5; display:none; margin-top:8px; padding:5px 10px; border:1px dashed var(--ink-soft); border-radius:2px; background:rgba(247,241,227,.92); }
+.judge-bar.is-on { display:flex; align-items:center; justify-content:center; }
+.judge-btn { margin-left:8px; padding:4px 10px; border:1px solid var(--zhu); border-radius:2px; background:rgba(182,50,41,.08); color:var(--zhu-dark); font-family:var(--font-body); font-size:12px; cursor:pointer; outline:none; -webkit-appearance:none; }
+.judge-btn:first-child { margin-left:0; }
+
+/* 舞台与四重海拔天色（晨曦朝阳 → 云海飞鸿 → 落霞夕照 → 星汉二十八宿 + 瑞鹤绕塔） */
+.stage { position:absolute; top:0; right:0; bottom:0; left:0; overflow:hidden; touch-action:manipulation; cursor:pointer; -webkit-user-select:none; user-select:none; }
+.stage.is-shaking { animation:stageShake .3s linear; }
+.sky-layer { position:absolute; top:0; right:0; bottom:0; left:0; z-index:1; opacity:0; transition:opacity 1.4s ease; pointer-events:none; }
+.sky-layer.is-on { opacity:1; }
+.sky-dawn { background:radial-gradient(circle at 76% 62%,rgba(244,186,112,.34) 0%,rgba(244,186,112,.10) 28%,transparent 56%),linear-gradient(to bottom,#DFCDAE 0%,#EFE2C6 46%,#F4EAD6 78%,#EDE1CA 100%); }
+.sky-day { background:radial-gradient(ellipse at 50% 22%,rgba(255,252,244,.45) 0%,transparent 58%),linear-gradient(to bottom,#A8C9C3 0%,#CBE0DA 42%,#E6ECE4 74%,#F0E7D4 100%); }
+.sky-dusk { background:radial-gradient(circle at 26% 56%,rgba(255,176,96,.42) 0%,rgba(226,108,74,.18) 28%,transparent 56%),linear-gradient(to bottom,#2E3552 0%,#7B454B 36%,#C67453 68%,#EBBF8E 100%); }
+.sky-night { background:radial-gradient(circle at 80% 16%,rgba(248,226,162,.18) 0%,transparent 36%),linear-gradient(to bottom,#0C1222 0%,#16233D 48%,#243756 84%,#2E4463 100%); }
+.sky-grain { position:absolute; top:0; right:0; bottom:0; left:0; z-index:1; pointer-events:none; background-image:radial-gradient(ellipse at 50% 45%,transparent 58%,rgba(54,36,18,.12) 100%),repeating-linear-gradient(17deg,rgba(64,46,28,.015) 0,rgba(64,46,28,.015) 1px,transparent 1px,transparent 5px),repeating-linear-gradient(0deg,rgba(41,34,29,.018) 0,rgba(41,34,29,.018) 1px,transparent 1px,transparent 3px); }
+
+/* 晨曦朝阳与落霞红轮 */
+.dawn-sun { position:absolute; right:16%; bottom:26%; width:54px; height:54px; border-radius:50%; background:radial-gradient(circle,rgba(238,148,86,.46) 0%,rgba(242,178,108,.22) 56%,transparent 76%); z-index:1; pointer-events:none; opacity:0; transition:opacity 1.4s ease,transform .4s ease-out; }
+.dawn-sun.is-on { opacity:1; }
+.dusk-sun { position:absolute; left:14%; top:42%; width:72px; height:72px; z-index:1; pointer-events:none; opacity:0; transition:opacity 1.4s ease; }
+.dusk-sun.is-on { opacity:1; }
+
+/* 中空云海远峰层（3~7层显现，消灭中高层纯色大白板） */
+.mid-cloudsea { position:absolute; left:0; right:0; bottom:10%; height:46%; z-index:1; pointer-events:none; opacity:0; transition:opacity 1.4s ease,transform .4s ease-out; }
+.mid-cloudsea.is-on { opacity:1; }
+.mid-cloudsea svg { width:100%; height:100%; display:block; }
+
+/* 宋画游丝如意云 + 水墨归鸿飞鸟 */
+.sky-clouds { position:absolute; top:10%; left:0; right:0; height:240px; z-index:1; pointer-events:none; opacity:0; transition:opacity 1.2s ease; overflow:hidden; }
+.sky-clouds.is-on { opacity:.82; }
+.cloud-svg { position:absolute; height:auto; fill:none; }
+.cloud-1 { top:12px; left:-190px; width:186px; animation:cloudDrift 34s linear infinite; }
+.cloud-2 { top:88px; left:-210px; width:154px; opacity:.76; animation:cloudDrift 46s linear 11s infinite; }
+.cloud-3 { top:158px; left:-170px; width:168px; opacity:.62; animation:cloudDrift 40s linear 23s infinite; }
+.sky-geese { position:absolute; top:20%; left:-90px; width:84px; height:36px; z-index:1; pointer-events:none; opacity:0; transition:opacity 1.2s ease; }
+.sky-geese.is-on { opacity:.68; animation:geeseFly 26s linear infinite; }
+
+/* 九霄星汉银河 + 二十八宿星官连线 + 瑞鹤绕塔 */
+.sky-stars { position:absolute; top:0; right:0; bottom:24%; left:0; z-index:1; pointer-events:none; opacity:0; transition:opacity 1.4s ease; overflow:hidden; }
+.sky-stars.is-on { opacity:1; }
+.milky-way { position:absolute; top:-10%; left:-20%; width:145%; height:52%; background:radial-gradient(ellipse at 50% 50%,rgba(216,228,255,.15) 0%,rgba(244,224,172,.08) 36%,transparent 70%); transform:rotate(-26deg); pointer-events:none; }
+.constellation-svg { position:absolute; top:10px; left:0; width:100%; height:240px; pointer-events:none; }
+.moon-svg { position:absolute; top:52px; right:22px; width:64px; height:64px; }
+.star-dot { position:absolute; width:2.5px; height:2.5px; border-radius:50%; background:#FFF7DE; box-shadow:0 0 6px rgba(255,244,206,.9); animation:starTwinkle 3.2s ease-in-out infinite alternate; }
+.firefly { position:absolute; width:3px; height:3px; border-radius:50%; background:var(--jin-glow); box-shadow:0 0 8px 1px rgba(255,225,136,.85); opacity:0; animation:fireflyFloat 6s ease-in-out infinite; }
+.cranes-layer { position:absolute; top:8%; left:0; right:0; height:240px; z-index:2; pointer-events:none; opacity:0; transition:opacity .9s ease; overflow:hidden; }
+.cranes-layer.is-on { opacity:1; }
+.crane-svg { position:absolute; width:46px; height:30px; }
+.crane-1 { top:36px; left:-56px; }
+.crane-2 { top:74px; left:-92px; width:38px; opacity:.88; }
+.crane-3 { top:18px; right:-58px; width:40px; opacity:.92; }
+.cranes-layer.is-on .crane-1 { animation:craneGlideR 11s ease-in-out infinite; }
+.cranes-layer.is-on .crane-2 { animation:craneGlideR 13s ease-in-out 1.4s infinite; }
+.cranes-layer.is-on .crane-3 { animation:craneGlideL 12s ease-in-out .6s infinite; }
+
+.game-mountains { position:absolute; left:0; bottom:0; width:100%; height:34%; z-index:2; pointer-events:none; transition:transform .35s ease-out; }
+.game-mountains.is-victory { transition:transform 1s cubic-bezier(.22,1,.36,1); }
+.game-mountains svg { width:100%; height:100%; display:block; }
+
+/* 逻辑 360 缩放世界与镜头 + 界画中轴准星线 */
+.world-scaler { position:absolute; top:0; left:0; width:360px; height:640px; z-index:3; transform-origin:0 0; }
+.camera-rig { position:absolute; left:0; bottom:86px; width:360px; height:0; transform-origin:180px 100%; transition:transform .3s ease-out; }
+.camera-rig.is-victory-zoom { transition:transform 1s cubic-bezier(.22,1,.36,1); }
+.tower-layer, .debris-layer, .float-layer { position:absolute; left:0; bottom:0; width:360px; height:0; }
+.debris-layer, .float-layer { pointer-events:none; }
+.axis-guide { position:absolute; width:1px; height:66px; border-left:1px dashed rgba(41,34,29,.22); pointer-events:none; z-index:1; opacity:0; transition:opacity .25s ease,border-color .2s ease; }
+.axis-guide.is-on { opacity:1; }
+.axis-guide.is-aligned { border-left-color:rgba(200,159,43,.85); box-shadow:0 0 6px rgba(255,225,136,.65); }
+.stage.is-dark-hud .axis-guide { border-left-color:rgba(255,225,136,.24); }
+.stage.is-dark-hud .axis-guide.is-aligned { border-left-color:var(--jin-glow); }
+
+/* HUD、卷轴播报与朝代提示 */
+.hud { position:absolute; top:0; right:0; left:0; height:96px; z-index:5; pointer-events:none; }
+.hud-left { position:absolute; top:16px; left:18px; }
+.hud-floor-row { display:flex; align-items:center; }
+.hud-floor { font-family:var(--font-title); font-size:21px; font-weight:600; letter-spacing:2px; line-height:1.1; color:var(--ink); text-shadow:0 1px 0 rgba(247,241,227,.7); transition:color .5s ease; }
+.hud-era { display:inline-block; margin-left:7px; padding:1px 6px; border:1px solid var(--zhu); border-radius:2px; font-family:var(--font-title); font-size:11px; line-height:1.35; color:var(--zhu); background:rgba(247,241,227,.76); transition:color .5s ease,border-color .5s ease,background .5s ease; }
+.hud-meters { margin-top:3px; font-size:12.5px; letter-spacing:1.2px; line-height:1.1; color:var(--ink-mid); transition:color .5s ease; }
+.hud-right { position:absolute; top:14px; right:14px; display:flex; }
+.hud-btn { position:relative; width:32px; height:32px; padding:0; margin-left:8px; border-radius:2px; border:1.5px solid var(--zhu-dark); background:linear-gradient(to bottom,#C2382E,#A3261F); color:#FBF4E6; font-family:var(--font-title); font-size:15px; line-height:28px; text-align:center; cursor:pointer; outline:none; -webkit-appearance:none; pointer-events:auto; touch-action:manipulation; box-shadow:0 2px 6px rgba(136,32,25,.28),inset 0 0 0 1px rgba(251,244,230,.32); }
+.hud-btn:first-child { margin-left:0; }
+.hud-btn.is-off { border-color:var(--ink-soft); background:rgba(247,241,227,.72); color:var(--ink-mid); box-shadow:none; }
+.hud-btn:active { transform:translateY(1px); }
+.hud-combo { position:absolute; top:18px; left:0; right:0; text-align:center; font-family:var(--font-title); font-size:20px; font-weight:600; letter-spacing:2px; color:var(--jin); opacity:0; text-shadow:0 1px 3px rgba(28,18,12,.58); }
+.hud-combo.is-on { opacity:1; }
+.hud-combo.is-pop { animation:comboPop .28s cubic-bezier(.2,1.5,.4,1); }
+.stage.is-dark-hud .hud-floor { color:#F4ECDC; text-shadow:0 1px 6px rgba(0,0,0,.65); }
+.stage.is-dark-hud .hud-meters { color:rgba(244,236,220,.78); }
+.stage.is-dark-hud .hud-era { color:var(--jin-glow); border-color:rgba(255,225,136,.72); background:rgba(16,23,40,.58); }
+.stage.is-dark-hud .tutorial-tip { color:rgba(244,236,220,.84); }
+.landmark-banner { position:absolute; top:58px; left:50%; width:268px; margin-left:-134px; z-index:6; padding:6px 14px; border:1px solid var(--jin); border-radius:2px; background:rgba(247,241,227,.95); color:var(--ink); font-family:var(--font-title); font-size:14px; letter-spacing:1.2px; text-align:center; box-shadow:0 6px 16px rgba(0,0,0,.20),inset 0 0 0 2px rgba(200,159,43,.16); pointer-events:none; opacity:0; transform:translateY(-14px); transition:transform .32s ease,opacity .32s ease; }
+.landmark-banner.is-on { opacity:1; transform:translateY(0); }
+.era-toast { position:absolute; top:25%; right:16px; z-index:5; padding:9px 6px; border:1px solid rgba(200,159,43,.75); border-radius:2px; background:rgba(247,241,227,.90); color:var(--zhu-dark); font-family:var(--font-title); font-size:15px; letter-spacing:.24em; writing-mode:vertical-rl; -webkit-writing-mode:vertical-rl; box-shadow:0 4px 12px rgba(0,0,0,.14); pointer-events:none; opacity:0; transform:translateX(10px); transition:opacity .35s ease,transform .35s ease; }
+.era-toast.is-on { opacity:1; transform:translateX(0); }
+.tutorial-tip { position:absolute; top:24%; left:0; right:0; z-index:4; text-align:center; font-family:var(--font-title); font-size:15px; letter-spacing:2.4px; color:var(--ink); text-shadow:0 1px 6px rgba(247,241,227,.95); pointer-events:none; opacity:.88; transition:opacity .6s ease; animation:tipBreath 3s ease-in-out infinite; }
+.tutorial-tip.is-hidden { opacity:0; animation:tipOut .6s ease forwards; }
+.tutorial-tip .tip-main { display:block; }
+.tutorial-tip .tip-sub { display:block; margin-top:5px; font-family:var(--font-body); font-size:11.5px; line-height:1.3; letter-spacing:1.2px; color:var(--ink-mid); }
+.stage.is-dark-hud .tutorial-tip .tip-sub { color:rgba(244,236,220,.66); }
+
+/* 五朝代构件变量 */
+.block.era-han  { --col:#8C5837; --paint:#DAB986; --roof:#5B5D58; }
+.block.era-tang { --col:#B63229; --paint:#F2EBDD; --roof:#3C495B; }
+.block.era-song { --col:#A6382C; --paint:#277077; --roof:#2F3D4E; }
+.block.era-ming { --col:#B3261E; --paint:#21677B; --roof:#D2A028; }
+.block.era-sky  { --col:#BF2A21; --paint:#D6AE3B; --roof:#E2B73A; }
+
+/* 构件结构：昼墨夜金界画白描 → 立体光影古建敷彩 */
+.block { position:absolute; box-sizing:border-box; border:1.25px solid rgba(41,34,29,.88); background-color:rgba(244,236,220,.22); transition:bottom .11s cubic-bezier(.2,1.5,.4,1),box-shadow .25s ease; z-index:1; }
+.block.is-inked { box-shadow:0 2px 5px rgba(24,16,10,.22); }
+.block.type-eave.is-inked { box-shadow:0 6px 8px -2px rgba(18,12,8,.46); }
+.block.is-sketch { z-index:2; border-color:rgba(41,34,29,.78); background-color:rgba(249,244,233,.50); background-image:repeating-linear-gradient(90deg,rgba(41,34,29,.12) 0,rgba(41,34,29,.12) 1px,transparent 1px,transparent 16px),linear-gradient(to bottom,rgba(41,34,29,.10) 0,rgba(41,34,29,.10) 1px,transparent 1px); box-shadow:inset 0 0 0 2px rgba(249,244,233,.35); }
+/* 夜间磁青泥金界画白描 */
+.stage.is-dark-hud .block.is-sketch { border-color:rgba(238,202,110,.92); background-color:rgba(20,30,52,.52); background-image:repeating-linear-gradient(90deg,rgba(238,202,110,.20) 0,rgba(238,202,110,.20) 1px,transparent 1px,transparent 16px); box-shadow:0 0 12px rgba(238,202,110,.16),inset 0 0 0 1px rgba(238,202,110,.28); }
+.stage.is-dark-hud .block.is-sketch .mortise { background:rgba(238,202,110,.88); }
+.stage.is-dark-hud .block.is-sketch .tenon { background:rgba(200,159,43,.88); border-color:#FFF0BE; }
+.block.is-sketch.is-aligned { box-shadow:0 0 14px rgba(255,222,125,.55); border-color:var(--jin); }
+.block.is-sketch.is-aligned .tenon { background:var(--jin-glow); border-color:var(--jin); box-shadow:0 0 8px rgba(255,222,125,.95); }
+
+.block-paint { position:absolute; top:0; right:0; bottom:0; left:0; opacity:0; transition:opacity .3s ease-out; overflow:hidden; }
+.block.is-inked .block-paint { opacity:1; }
+/* 圆柱明暗立体受光罩层 */
+.block-paint::after { content:""; position:absolute; top:0; right:0; bottom:0; left:0; background:linear-gradient(90deg,rgba(20,14,10,.28) 0%,rgba(255,248,232,.10) 20%,rgba(255,250,238,.14) 50%,rgba(255,248,232,.06) 80%,rgba(20,14,10,.30) 100%); pointer-events:none; }
+.block-sheen { position:absolute; top:0; right:0; bottom:0; left:0; overflow:hidden; pointer-events:none; }
+.block-sheen::after { content:""; position:absolute; top:-2px; bottom:-2px; left:-70%; width:55%; background:linear-gradient(100deg,rgba(255,225,136,0) 0%,rgba(255,225,136,.95) 45%,rgba(255,255,255,.80) 55%,rgba(255,225,136,0) 100%); opacity:0; transform:skewX(-18deg); }
+.block.is-perfect .block-sheen::after { animation:sheenSweep .44s linear 1; }
+.mortise { position:absolute; top:0; left:50%; width:14px; height:5px; margin-left:-7px; background:var(--ink); border-radius:0 0 2px 2px; transition:box-shadow .18s ease,background .18s ease; z-index:2; }
+.block.is-mortise-lit .mortise { background:var(--jin); box-shadow:0 0 9px 2px rgba(255,225,136,.9); }
+.tenon { position:absolute; bottom:-6px; left:50%; width:12px; height:6px; margin-left:-6px; background:var(--zhe); border:1.25px solid var(--ink); border-top:none; box-sizing:border-box; transition:transform .14s ease-out,opacity .14s ease-out,box-shadow .16s ease; z-index:2; }
+.block.is-inked .tenon { transform:translateY(4px); opacity:0; }
+
+/* 1) 石台基：汉白玉栏杆 + 须弥座束腰 + 石砌砖缝 */
+.type-base .block-paint {
+  background-color:#968F83;
+  background-image:
+    repeating-linear-gradient(90deg,rgba(246,241,232,.92) 0,rgba(246,241,232,.92) 3px,rgba(41,34,29,.22) 3px,rgba(41,34,29,.22) 11px),
+    linear-gradient(to bottom,rgba(244,238,226,.82) 0,rgba(244,238,226,.82) 6px,rgba(41,34,29,.52) 6px,rgba(41,34,29,.52) 8px,transparent 8px),
+    linear-gradient(to bottom,transparent 0,transparent 48%,rgba(41,34,29,.42) 48%,rgba(41,34,29,.42) 56%,rgba(255,250,240,.18) 56%,rgba(255,250,240,.18) 60%,transparent 60%),
+    repeating-linear-gradient(90deg,rgba(41,34,29,.22) 0,rgba(41,34,29,.22) 1px,transparent 1px,transparent 24px);
+  background-size:100% 6px,100% 100%,100% 100%,100% 100%;
+  background-repeat:no-repeat,no-repeat,no-repeat,repeat;
+}
+/* 2) 柱枋：青绿金线额枋 + 圆柱 + 直棂花窗（夜间透暖光） */
+.type-pillar .block-paint {
+  background-color:var(--paint);
+  background-image:
+    linear-gradient(to bottom,var(--jin) 0,var(--jin) 1.5px,var(--shiqing) 1.5px,var(--shiqing) 4.5px,var(--shilv) 4.5px,var(--shilv) 7.5px,var(--jin) 7.5px,var(--jin) 8.5px,rgba(24,16,10,.30) 8.5px,rgba(24,16,10,.30) 10.5px,transparent 10.5px),
+    repeating-linear-gradient(90deg,var(--col) 0,var(--col) 2px,rgba(255,235,210,.26) 2px,rgba(255,235,210,.26) 3.5px,var(--col) 3.5px,var(--col) 7.5px,rgba(24,16,10,.22) 7.5px,rgba(24,16,10,.22) 8.5px,transparent 8.5px,transparent 29px),
+    repeating-linear-gradient(90deg,transparent 0,transparent 12px,rgba(41,34,29,.34) 12px,rgba(41,34,29,.34) 24px,transparent 24px,transparent 29px);
+  background-size:100% 100%,100% 100%,100% 14px;
+  background-position:0 0,0 0,0 13px;
+  background-repeat:no-repeat,repeat,repeat-x;
+}
+.stage.is-dark-hud .type-pillar.is-inked .block-paint {
+  background-image:
+    linear-gradient(to bottom,var(--jin) 0,var(--jin) 1.5px,var(--shiqing) 1.5px,var(--shiqing) 4.5px,var(--shilv) 4.5px,var(--shilv) 7.5px,var(--jin) 7.5px,var(--jin) 8.5px,rgba(24,16,10,.32) 8.5px,rgba(24,16,10,.32) 10.5px,transparent 10.5px),
+    repeating-linear-gradient(90deg,var(--col) 0,var(--col) 2px,rgba(255,235,210,.24) 2px,rgba(255,235,210,.24) 3.5px,var(--col) 3.5px,var(--col) 7.5px,rgba(24,16,10,.25) 7.5px,rgba(24,16,10,.25) 8.5px,transparent 8.5px,transparent 29px),
+    repeating-linear-gradient(90deg,transparent 0,transparent 12px,rgba(255,212,118,.68) 12px,rgba(255,212,118,.68) 14.5px,rgba(48,32,20,.58) 14.5px,rgba(48,32,20,.58) 16px,rgba(255,212,118,.68) 16px,rgba(255,212,118,.68) 18.5px,rgba(48,32,20,.58) 18.5px,rgba(48,32,20,.58) 20px,rgba(255,212,118,.68) 20px,rgba(255,212,118,.68) 23px,transparent 23px,transparent 29px);
+}
+/* 3) 斗拱：上下双层阶梯出挑 + 深檐暗槽 */
+.type-dougong .block-paint {
+  background-color:#2A221C;
+  background-image:
+    linear-gradient(to bottom,rgba(24,16,10,.45) 0,rgba(24,16,10,.45) 2.5px,var(--jin) 2.5px,var(--jin) 4px,transparent 4px,transparent 12px,rgba(24,16,10,.55) 12px,rgba(24,16,10,.55) 13.5px,transparent 13.5px),
+    repeating-linear-gradient(90deg,var(--shiqing) 0,var(--shiqing) 9px,var(--jin) 9px,var(--jin) 10.5px,var(--shilv) 10.5px,var(--shilv) 19px,rgba(24,16,10,.62) 19px,rgba(24,16,10,.62) 22px),
+    repeating-linear-gradient(90deg,rgba(24,16,10,.68) 0,rgba(24,16,10,.68) 4px,var(--zhe) 4px,var(--zhe) 15px,rgba(24,16,10,.68) 15px,rgba(24,16,10,.68) 22px);
+  background-size:100% 100%,100% 10px,100% 9px;
+  background-position:0 0,0 3.5px,0 13px;
+  background-repeat:no-repeat,repeat-x,repeat-x;
+}
+/* 4) 屋檐：正脊金线 + 瓦垄坡面 + 滴水瓦当底边 + 翘角翼檐与细丝宫灯 */
+.type-eave .block-paint {
+  background-color:var(--roof);
+  background-image:
+    linear-gradient(to bottom,var(--jin-glow) 0,var(--jin) 2.5px,rgba(24,16,10,.42) 2.5px,rgba(24,16,10,.42) 4px,transparent 4px,transparent 22px,rgba(24,16,10,.36) 22px,rgba(24,16,10,.55) 28px),
+    repeating-linear-gradient(90deg,rgba(255,248,230,.18) 0,rgba(255,248,230,.18) 1.5px,transparent 1.5px,transparent 4.5px,rgba(14,10,8,.34) 4.5px,rgba(14,10,8,.34) 6.5px),
+    repeating-linear-gradient(90deg,var(--jin) 0,var(--jin) 2px,transparent 2px,transparent 6.5px);
+  background-size:100% 100%,100% 24px,100% 3px;
+  background-position:0 0,0 4px,0 24px;
+  background-repeat:no-repeat,repeat-x,repeat-x;
+}
+.eave-wing { position:absolute; bottom:-1px; width:20px; height:17px; background:linear-gradient(to bottom,var(--jin) 0,var(--jin) 2px,var(--roof) 2px,var(--roof) 84%,rgba(16,12,8,.55) 100%); border-bottom:1.5px solid var(--ink); opacity:0; transition:transform .36s cubic-bezier(.2,1.45,.4,1),opacity .22s ease; }
+.eave-wing.left { left:-18px; transform-origin:right bottom; transform:scaleX(0) skewY(20deg); border-bottom-left-radius:14px 10px; }
+.eave-wing.right { right:-18px; transform-origin:left bottom; transform:scaleX(0) skewY(-20deg); border-bottom-right-radius:14px 10px; }
+.block.eave-open .eave-wing.left { opacity:1; transform:scaleX(1) skewY(20deg); }
+.block.eave-open .eave-wing.right { opacity:1; transform:scaleX(1) skewY(-20deg); }
+.lantern { display:block; position:absolute; bottom:-10px; width:6px; height:8px; border-radius:3px 3px 4px 4px; background:radial-gradient(circle at 40% 35%,#E45243 0%,var(--zhu) 65%,var(--zhu-dark) 100%); opacity:.85; transition:background .3s ease,box-shadow .35s ease,opacity .3s ease; }
+.lantern::before { content:""; position:absolute; top:-4px; left:2.5px; width:1px; height:4px; background:rgba(200,159,43,.85); }
+.eave-wing.left .lantern { left:2px; }
+.eave-wing.right .lantern { right:2px; }
+.block.lantern-lit .lantern { background:radial-gradient(circle at 45% 40%,#FFF9D6 0%,var(--jin-glow) 55%,#F29F38 100%); opacity:1; box-shadow:0 0 11px 4px rgba(255,204,78,.95); }
+
+.block.debris .mortise, .block.debris .tenon, .block.debris .eave-wing { display:none; }
+.block.debris-right { animation:debrisRight .8s cubic-bezier(.5,0,1,.55) forwards; }
+.block.debris-left { animation:debrisLeft .8s cubic-bezier(.5,0,1,.55) forwards; }
+.block.fall-left { animation:fallLeft .8s cubic-bezier(.5,0,1,.55) forwards; }
+.block.fall-right { animation:fallRight .8s cubic-bezier(.5,0,1,.55) forwards; }
+
+/* 严丝合缝冲击波与飘散金粉微粒 */
+.perfect-ring { position:absolute; width:44px; height:14px; margin-left:-22px; margin-bottom:-7px; border:1.5px solid var(--jin-glow); border-radius:50%; pointer-events:none; animation:ringBurst .52s ease-out forwards; }
+.gold-spark { position:absolute; width:4px; height:4px; border-radius:50%; background:var(--jin-glow); box-shadow:0 0 6px rgba(255,225,136,.95); pointer-events:none; animation:sparkFly .65s ease-out forwards; }
+
+/* 塔刹、飘字、倒塌与九层落成 */
+.spire-el { position:absolute; width:48px; height:64px; margin-left:-24px; z-index:4; pointer-events:none; opacity:0; transform:translateY(-44px); transition:transform .48s cubic-bezier(.2,1.4,.4,1),opacity .35s ease; }
+.spire-el.is-on { opacity:1; transform:translateY(0); }
+.seal-complete { position:absolute; right:22px; bottom:92px; z-index:7; width:66px; height:66px; display:flex; align-items:center; justify-content:center; border:2.5px solid var(--zhu); border-radius:3px; background:rgba(182,50,41,.14); color:var(--zhu); font-family:var(--font-title); font-size:24px; font-weight:700; letter-spacing:2px; box-shadow:inset 0 0 0 2px rgba(182,50,41,.22); pointer-events:none; opacity:0; transform:scale(1.8) rotate(-14deg); }
+.seal-complete.is-on { animation:completeSeal .36s cubic-bezier(.2,1.4,.4,1) forwards; }
+.victory-bar { position:absolute; left:0; right:0; bottom:22px; z-index:8; display:flex; justify-content:center; align-items:center; opacity:0; visibility:hidden; transform:translateY(14px); transition:opacity .35s ease,transform .35s ease; pointer-events:none; }
+.victory-bar.is-on { opacity:1; visibility:visible; transform:translateY(0); pointer-events:auto; }
+.victory-bar .seal-btn { width:146px; height:42px; font-size:17px; }
+.victory-bar .paper-btn { margin-left:12px; padding:10px 18px; background:rgba(247,241,227,.94); }
+.float-group { position:absolute; left:0; width:360px; text-align:center; pointer-events:none; animation:floatUp .95s ease-out forwards; }
+.float-gold { font-family:var(--font-title); font-size:26px; font-weight:600; line-height:1.1; letter-spacing:2px; color:var(--jin); text-shadow:0 1px 3px rgba(28,18,12,.68); }
+.float-green { margin-top:3px; font-family:var(--font-title); font-size:17px; font-weight:600; line-height:1.15; letter-spacing:1px; color:var(--shilv); text-shadow:0 1px 0 rgba(247,241,227,.9); }
+.stage.is-dark-hud .float-green { color:#7BE2B8; text-shadow:0 1px 3px rgba(0,0,0,.7); }
+.float-red { margin-top:4px; font-family:var(--font-title); font-size:21px; font-weight:600; line-height:1.15; letter-spacing:2px; color:var(--zhu); text-shadow:0 1px 0 rgba(247,241,227,.94),0 0 9px rgba(200,159,43,.26); }
+.stage.is-dark-hud .float-group .float-red { color:#FF9E8A; text-shadow:0 1px 3px rgba(0,0,0,.74); }
+.collapse-fx { position:absolute; top:0; right:0; bottom:0; left:0; z-index:4; display:flex; align-items:center; justify-content:center; pointer-events:none; }
+.collapse-word { font-family:var(--font-title); font-size:78px; font-weight:700; line-height:1; color:var(--ink); opacity:0; animation:wordSlam .32s cubic-bezier(.2,1.4,.4,1) both; }
+.stage.is-dark-hud .collapse-word { color:#F4ECDC; }
+.ink-dot { position:absolute; width:9px; height:9px; border-radius:50%; background:rgba(41,34,29,.72); opacity:0; animation:dotSpread .9s ease-out .3s forwards; }
+.ink-dot.d1 { top:38%; left:32%; } .ink-dot.d2 { top:36%; left:60%; } .ink-dot.d3 { top:56%; left:28%; }
+.ink-dot.d4 { top:58%; left:64%; } .ink-dot.d5 { top:30%; left:46%; } .ink-dot.d6 { top:64%; left:46%; }
+
+/* 弹窗与古籍题记风《营造帖》 */
+.overlay { position:absolute; top:0; right:0; bottom:0; left:0; z-index:30; display:flex; align-items:center; justify-content:center; background:rgba(20,16,13,.66); opacity:0; visibility:hidden; transition:opacity .3s ease; }
+.overlay.is-open { opacity:1; visibility:visible; }
+.modal-card { position:relative; width:80%; max-width:300px; padding:22px 20px 20px; background:var(--paper-deep); border:2px solid var(--ink); box-shadow:0 0 0 4px var(--paper-deep),0 0 0 5px var(--ink-soft),0 18px 40px rgba(0,0,0,.48); text-align:center; }
+.modal-card::after { content:""; position:absolute; top:5px; right:5px; bottom:5px; left:5px; border:1px solid var(--ink-soft); pointer-events:none; }
+.modal-title { position:relative; z-index:1; margin:0 0 8px; font-family:var(--font-title); font-size:20px; font-weight:600; letter-spacing:3px; color:var(--ink); }
+.modal-text { position:relative; z-index:1; margin:0 0 16px; font-size:13px; line-height:1.7; letter-spacing:1px; color:var(--ink-mid); }
+.modal-actions { position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; }
+.modal-actions .paper-btn { margin-top:10px; width:168px; }
+.modal-actions .paper-btn:first-child { margin-top:0; }
+
+.result-card { position:relative; width:88%; max-width:336px; max-height:92%; overflow-y:auto; padding:18px 18px 16px; background:var(--paper-card); border:2px solid var(--ink); box-shadow:0 0 0 4px var(--paper-deep),0 0 0 5px var(--ink-soft),0 20px 44px rgba(0,0,0,.52); transform:scale(.94) translateY(10px); transition:transform .32s cubic-bezier(.2,1.4,.4,1); text-align:center; }
+.overlay.is-open .result-card { transform:scale(1) translateY(0); }
+.result-card::before { content:""; position:absolute; top:5px; right:5px; bottom:5px; left:5px; border:1px solid rgba(182,50,41,.36); pointer-events:none; }
+.result-card::-webkit-scrollbar { width:4px; }
+.result-card::-webkit-scrollbar-track { background:transparent; }
+.result-card::-webkit-scrollbar-thumb { background:rgba(140,88,55,.35); border-radius:2px; }
+.result-inner { position:relative; z-index:1; }
+.result-header { padding-bottom:6px; border-bottom:1.5px double rgba(182,50,41,.42); }
+.result-label { font-size:11px; letter-spacing:6px; color:var(--zhu); }
+.result-name { margin:3px 0 0; font-family:var(--font-title); font-size:26px; font-weight:600; letter-spacing:4px; color:var(--ink); }
+.result-block { display:flex; align-items:center; justify-content:space-between; padding:10px 2px 8px; border-bottom:1px solid var(--ink-line); }
+.result-stats { flex:1 1 auto; min-width:0; padding-right:10px; }
+.result-row { display:flex; align-items:baseline; justify-content:space-between; padding:3.5px 4px; border-bottom:1px dotted rgba(41,34,29,.12); text-align:left; }
+.result-row:last-child { border-bottom:none; }
+.result-key { font-size:12px; letter-spacing:2px; color:var(--ink-mid); }
+.result-val { font-family:var(--font-title); font-size:16px; letter-spacing:1px; color:var(--ink); }
+.result-tower { flex:0 0 88px; width:88px; min-height:92px; padding:6px 4px; border-left:1px solid var(--ink-line); display:flex; align-items:flex-end; justify-content:center; background:radial-gradient(ellipse at 50% 90%,rgba(200,159,43,.10) 0%,transparent 72%); }
+.result-tower svg { display:block; }
+.result-verdict { position:relative; padding:9px 44px 4px 6px; text-align:left; }
+.result-landmark { margin:0; font-family:var(--font-title); font-size:13.5px; color:var(--shiqing); letter-spacing:1px; }
+.result-next-hint { margin:4px 0 0; font-family:var(--font-title); font-size:12px; line-height:1.4; letter-spacing:.8px; color:var(--zhe); }
+.result-next-hint:empty { display:none; }
+.result-rank { margin:3px 0 0; font-family:var(--font-title); font-size:17px; font-weight:600; letter-spacing:1.5px; color:var(--zhu-dark); }
+.result-note { margin:3px 0 0; font-size:12px; line-height:1.6; letter-spacing:.6px; color:var(--ink-mid); }
+.result-seal { position:absolute; right:2px; top:10px; width:36px; height:36px; display:flex; align-items:center; justify-content:center; border:1.5px solid var(--zhu); border-radius:2px; background:rgba(182,50,41,.07); color:var(--zhu); font-family:var(--font-title); font-size:10.5px; font-weight:600; line-height:1.15; letter-spacing:1px; writing-mode:vertical-rl; -webkit-writing-mode:vertical-rl; transform:rotate(-6deg); opacity:.9; pointer-events:none; }
+.share-box { display:none; margin-top:8px; padding:8px 10px; border:1px dashed var(--ink-soft); border-radius:2px; background:rgba(229,216,188,.48); }
+.share-box.is-on { display:block; }
+.share-text { font-size:12px; line-height:1.65; letter-spacing:.4px; color:var(--ink); text-align:left; -webkit-user-select:text; user-select:text; word-break:normal; overflow-wrap:break-word; }
+.share-hint { margin-top:4px; font-size:10.5px; letter-spacing:.6px; color:var(--ink-mid); text-align:center; }
+.result-actions { margin-top:12px; display:flex; flex-direction:column; align-items:center; }
+.result-actions .seal-btn { width:168px; height:40px; font-size:18px; }
+.result-sub-actions { display:flex; align-items:center; justify-content:center; margin-top:9px; }
+.result-sub-actions .paper-btn { margin:0 4px; padding:6px 12px; font-size:12.5px; }
+.stamp-new { position:absolute; top:8px; left:8px; z-index:2; width:44px; height:44px; display:none; align-items:center; justify-content:center; border:1.8px solid var(--zhu); border-radius:2px; color:var(--zhu); font-family:var(--font-title); font-size:11.5px; font-weight:600; line-height:1.1; letter-spacing:1px; background:rgba(182,50,41,.08); transform:rotate(-12deg); }
+.stamp-new.is-on { display:flex; animation:stampSlam .32s cubic-bezier(.2,1.4,.4,1) both; }
+
+/* 8 张大木作营造图谱：博物馆卷轴底抽屉 + 暖褐细滚动条 */
+.overlay-codex { align-items:flex-end; }
+.codex-drawer { position:relative; width:100%; height:84%; display:flex; flex-direction:column; background:var(--paper-deep); border-top:6px solid #4A2F1F; border-radius:3px 3px 0 0; box-shadow:0 -14px 36px rgba(0,0,0,.52),inset 0 1px 0 rgba(255,232,186,.35); transform:translateY(100%); transition:transform .34s cubic-bezier(.22,1,.36,1); overflow:hidden; }
+.overlay.is-open .codex-drawer { transform:translateY(0); }
+.codex-drawer::before { content:""; position:absolute; top:6px; right:6px; bottom:6px; left:6px; border:1px solid rgba(41,34,29,.22); pointer-events:none; }
+.codex-head { position:relative; z-index:2; flex:0 0 auto; display:flex; align-items:center; justify-content:space-between; padding:13px 16px 10px; border-bottom:1.5px double var(--ink-soft); background:rgba(247,241,227,.55); }
+.codex-title { font-family:var(--font-title); font-size:18px; font-weight:600; letter-spacing:2.5px; color:var(--ink); }
+.codex-close { position:relative; z-index:2; width:28px; height:28px; padding:0; border:1px solid var(--ink-mid); border-radius:2px; background:rgba(247,241,227,.84); color:var(--ink); font-size:12px; line-height:26px; text-align:center; cursor:pointer; outline:none; -webkit-appearance:none; touch-action:manipulation; }
+.codex-close:active { transform:scale(.94); }
+.codex-grid { position:relative; z-index:1; flex:1 1 auto; min-height:0; overflow-y:auto; display:grid; grid-template-columns:1fr 1fr; grid-gap:10px; padding:12px 14px 16px; align-content:start; -webkit-overflow-scrolling:touch; }
+.codex-grid::-webkit-scrollbar { width:4px; }
+.codex-grid::-webkit-scrollbar-track { background:transparent; }
+.codex-grid::-webkit-scrollbar-thumb { background:rgba(140,88,55,.42); border-radius:2px; }
+.codex-card { position:relative; padding:10px 9px 10px; border:1px solid rgba(41,34,29,.26); border-radius:2px; background:var(--paper-card); box-shadow:0 2px 6px rgba(41,34,29,.08),inset 0 0 0 2px rgba(247,241,227,.7),inset 0 0 0 3px rgba(41,34,29,.07); }
+.codex-card.is-locked { border:1px dashed var(--ink-soft); background:rgba(247,241,227,.40); box-shadow:none; }
+.codex-idx { position:absolute; top:5px; left:6px; font-family:var(--font-title); font-size:10px; color:var(--zhu); opacity:.72; }
+.codex-card.is-locked .codex-idx { color:var(--ink-soft); }
+.codex-art { height:50px; display:flex; align-items:center; justify-content:center; }
+.codex-art svg { display:block; height:44px; width:auto; }
+.codex-lock { height:50px; display:flex; align-items:center; justify-content:center; border:1px dashed rgba(41,34,29,.20); border-radius:2px; font-family:var(--font-title); font-size:20px; color:var(--ink-soft); background:rgba(41,34,29,.025); }
+.codex-name { margin-top:5px; font-family:var(--font-title); font-size:15.5px; font-weight:600; line-height:1.25; letter-spacing:1.5px; color:var(--ink); text-align:center; }
+.codex-card.is-locked .codex-name { color:var(--ink-soft); font-weight:400; }
+.codex-desc { margin-top:5px; font-size:11.5px; line-height:1.62; letter-spacing:.2px; color:var(--ink-mid); text-align:left; }
+.codex-cond { margin-top:5px; font-size:11px; line-height:1.45; color:var(--zhu-dark); text-align:center; }
+.codex-foot { position:relative; z-index:2; flex:0 0 auto; padding:8px 14px 11px; border-top:1px solid var(--ink-line); background:rgba(229,216,188,.85); font-size:11px; letter-spacing:1px; color:var(--ink-mid); text-align:center; }
+
+/* 动画 */
+@keyframes pagodaDraw { 0%{stroke-dashoffset:240} 50%,64%{stroke-dashoffset:0} 100%{stroke-dashoffset:-240} }
+@keyframes inkMistFloat { 0%{transform:translateX(-14px)} 100%{transform:translateX(16px)} }
+@keyframes inkGeeseDrift { 0%{transform:translate(0,0)} 100%{transform:translate(14px,-8px)} }
+@keyframes cloudDrift { 0%{transform:translateX(0)} 100%{transform:translateX(620px)} }
+@keyframes geeseFly { 0%{transform:translate(0,12px) scale(.92);opacity:0} 12%{opacity:.72} 85%{opacity:.65} 100%{transform:translate(520px,-34px) scale(1.04);opacity:0} }
+@keyframes craneGlideR { 0%{transform:translate(0,18px) scale(.9);opacity:0} 15%{opacity:.95} 50%{transform:translate(220px,-14px) scale(1)} 88%{opacity:.9} 100%{transform:translate(470px,-6px) scale(.92);opacity:0} }
+@keyframes craneGlideL { 0%{transform:translate(0,8px) scale(.92);opacity:0} 16%{opacity:.92} 52%{transform:translate(-210px,-18px) scale(1)} 88%{opacity:.88} 100%{transform:translate(-470px,4px) scale(.9);opacity:0} }
+@keyframes starTwinkle { 0%{opacity:.32} 100%{opacity:1} }
+@keyframes fireflyFloat { 0%{opacity:0;transform:translate(0,0)} 30%{opacity:.85} 75%{opacity:.5} 100%{opacity:0;transform:translate(16px,-38px)} }
+@keyframes stageShake { 0%{transform:translateX(0)} 20%{transform:translateX(-4px)} 40%{transform:translateX(4px)} 60%{transform:translateX(-3px)} 80%{transform:translateX(3px)} 100%{transform:translateX(0)} }
+@keyframes comboPop { 0%{transform:scale(1.35)} 100%{transform:scale(1)} }
+@keyframes sheenSweep { 0%{left:-70%;opacity:0} 20%{opacity:1} 100%{left:115%;opacity:0} }
+@keyframes ringBurst { 0%{transform:scale(.4);opacity:.95} 100%{transform:scale(3.6,2.1);opacity:0} }
+@keyframes sparkFly { 0%{transform:translate(0,0) scale(1);opacity:1} 100%{transform:translate(var(--sx,18px),var(--sy,-26px)) scale(.2);opacity:0} }
+@keyframes debrisRight { 0%{transform:translate(0,0) rotate(0deg);opacity:1} 100%{transform:translate(28px,180px) rotate(36deg);opacity:0} }
+@keyframes debrisLeft { 0%{transform:translate(0,0) rotate(0deg);opacity:1} 100%{transform:translate(-28px,180px) rotate(-36deg);opacity:0} }
+@keyframes fallLeft { 0%{transform:translate(0,0) rotate(0deg);opacity:1} 100%{transform:translate(-46px,220px) rotate(-52deg);opacity:0} }
+@keyframes fallRight { 0%{transform:translate(0,0) rotate(0deg);opacity:1} 100%{transform:translate(46px,220px) rotate(52deg);opacity:0} }
+@keyframes floatUp { 0%{transform:translateY(0);opacity:0} 15%{opacity:1} 70%{opacity:1} 100%{transform:translateY(-38px);opacity:0} }
+@keyframes tipBreath { 0%{opacity:.96} 50%{opacity:.62} 100%{opacity:.96} }
+@keyframes tipOut { 0%{opacity:.8} 100%{opacity:0} }
+@keyframes wordSlam { 0%{transform:scale(1.8);opacity:0} 100%{transform:scale(1);opacity:1} }
+@keyframes dotSpread { 0%{transform:scale(.3);opacity:0} 30%{opacity:.9} 100%{transform:scale(1.6);opacity:0} }
+@keyframes stampSlam { 0%{transform:scale(1.8) rotate(-14deg);opacity:0} 100%{transform:scale(1) rotate(-12deg);opacity:1} }
+@keyframes completeSeal { 0%{transform:scale(1.8) rotate(-14deg);opacity:0} 100%{transform:scale(1) rotate(-6deg);opacity:1} }
+
+@media (max-width:520px) {
+  body, #app { background:var(--paper); }
+  .frame { width:100%; height:100vh; height:100dvh; margin-top:0; max-width:none; max-height:none; box-shadow:none; padding-top:var(--safe-area-inset-top,env(safe-area-inset-top,0px)); }
+  .rod, .scroll-hanger { display:none; }
+  .title-main { margin-top:5.2vh; margin-left:11%; }
+  .title-big { font-size:46px; }
+  .title-actions { margin-bottom:3vh; }
+}
+@media (max-height:700px) {
+  .scroll-hanger { display:none; }
+  .frame { margin-top:0; height:94vh; }
+  .title-main { margin-top:4vh; margin-left:10.5%; }
+  .title-big { font-size:42px; }
+  .title-actions { margin-bottom:2.2vh; }
+}
+  </style>
+</head>
+<body>
+  <!-- === [SECTION 2: HTML DOM SHELL] === -->
+  <div id="app">
+    <div class="frame">
+      <!-- 桌面端八字挂轴丝绦与古铜挂钩 -->
+      <svg class="scroll-hanger" viewBox="0 0 160 30" aria-hidden="true">
+        <path d="M18 30 L80 6 L142 30" fill="none" stroke="#6E3B2B" stroke-width="2" stroke-linecap="round"/>
+        <path d="M18 30 L80 6 L142 30" fill="none" stroke="#C89F2B" stroke-width="0.7" stroke-dasharray="3 3" opacity="0.65"/>
+        <circle cx="80" cy="6" r="4.5" fill="#C89F2B" stroke="#5A3E0C" stroke-width="1.2"/>
+        <circle cx="80" cy="6" r="1.6" fill="#3A2410"/>
+      </svg>
+      <div class="rod top"></div>
+      <div class="paper">
+        <!-- 宋式装裱四角回纹锦角 -->
+        <div class="brocade-corners" aria-hidden="true">
+          <svg class="corner-orn tl" viewBox="0 0 22 22"><path d="M1 21 V1 H21 M5 15 V5 H15 V11 H9 V8"/></svg>
+          <svg class="corner-orn tr" viewBox="0 0 22 22"><path d="M1 21 V1 H21 M5 15 V5 H15 V11 H9 V8"/></svg>
+          <svg class="corner-orn bl" viewBox="0 0 22 22"><path d="M1 21 V1 H21 M5 15 V5 H15 V11 H9 V8"/></svg>
+          <svg class="corner-orn br" viewBox="0 0 22 22"><path d="M1 21 V1 H21 M5 15 V5 H15 V11 H9 V8"/></svg>
+        </div>
+
+        <!-- 首页：宋人水墨写意山水立轴（墨分五色 · 奇松云塔 · 寒江孤舟 · 朱砂映日） -->
+        <section id="screenTitle" class="screen is-active">
+          <div class="title-top-bar">
+            <button type="button" class="hud-btn" id="btnMuteTitle">声</button>
+          </div>
+
+          <svg class="title-ink-scene" viewBox="0 0 360 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <!-- 朱砂淡日晕染 -->
+              <radialGradient id="inkSun" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#BE3B2F" stop-opacity="0.62"/>
+                <stop offset="62%" stop-color="#C64B3C" stop-opacity="0.34"/>
+                <stop offset="100%" stop-color="#C64B3C" stop-opacity="0"/>
+              </radialGradient>
+              <!-- 远景清墨：山脚完全融于生宣留白 -->
+              <linearGradient id="inkFar" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#2D353A" stop-opacity="0.22"/>
+                <stop offset="55%" stop-color="#3E474C" stop-opacity="0.09"/>
+                <stop offset="100%" stop-color="#F2EBDC" stop-opacity="0"/>
+              </linearGradient>
+              <!-- 中景淡墨奇峰 -->
+              <linearGradient id="inkPeak" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1F2528" stop-opacity="0.54"/>
+                <stop offset="48%" stop-color="#2E363A" stop-opacity="0.28"/>
+                <stop offset="86%" stop-color="#444E52" stop-opacity="0.06"/>
+                <stop offset="100%" stop-color="#F2EBDC" stop-opacity="0"/>
+              </linearGradient>
+              <!-- 云隐水墨九层古塔渐变（塔顶重墨，腰下隐入烟岚） -->
+              <linearGradient id="inkPagoda" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1B1E20" stop-opacity="0.82"/>
+                <stop offset="58%" stop-color="#262B2E" stop-opacity="0.54"/>
+                <stop offset="88%" stop-color="#353B3E" stop-opacity="0.14"/>
+                <stop offset="100%" stop-color="#353B3E" stop-opacity="0"/>
+              </linearGradient>
+              <!-- 天际湿墨柔晕（径向无痕消融） -->
+              <radialGradient id="inkSkyBloom" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#2A3034" stop-opacity="0.065"/>
+                <stop offset="65%" stop-color="#2A3034" stop-opacity="0.022"/>
+                <stop offset="100%" stop-color="#F2EBDC" stop-opacity="0"/>
+              </radialGradient>
+              <!-- 左侧近崖浓墨/焦墨（山脚无痕融雾） -->
+              <linearGradient id="inkCliff" x1="0" y1="0" x2="0.35" y2="1">
+                <stop offset="0%" stop-color="#181C1E" stop-opacity="0.78"/>
+                <stop offset="52%" stop-color="#272D30" stop-opacity="0.38"/>
+                <stop offset="86%" stop-color="#363E42" stop-opacity="0.05"/>
+                <stop offset="100%" stop-color="#F2EBDC" stop-opacity="0"/>
+              </linearGradient>
+              <!-- 流动山岚白雾 -->
+              <linearGradient id="inkMistBand" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#F5EFE2" stop-opacity="0"/>
+                <stop offset="50%" stop-color="#F7F2E7" stop-opacity="0.86"/>
+                <stop offset="100%" stop-color="#F5EFE2" stop-opacity="0"/>
+              </linearGradient>
+              <!-- 底部寒江墨韵托底 -->
+              <linearGradient id="inkShoal" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#262B2E" stop-opacity="0"/>
+                <stop offset="45%" stop-color="#23282B" stop-opacity="0.22"/>
+                <stop offset="100%" stop-color="#1A1E20" stop-opacity="0.46"/>
+              </linearGradient>
+            </defs>
+
+            <!-- 1. 天际湿墨淡晕与朱砂映日 -->
+            <ellipse cx="268" cy="122" rx="115" ry="68" fill="url(#inkSkyBloom)"/>
+            <circle cx="286" cy="118" r="24" fill="url(#inkSun)"/>
+            <circle cx="286" cy="118" r="14.5" fill="#BF3D30" opacity="0.38"/>
+            <path d="M244 123 C268 118 296 121 326 117" stroke="#F2EBDC" stroke-width="3" stroke-linecap="round" opacity="0.72"/>
+
+            <!-- 2. 远景清墨远山（无根留白） -->
+            <path d="M0 360 L0 268 C38 242 74 246 112 266 C154 226 196 206 236 244 C274 212 318 196 360 222 L360 360 Z" fill="url(#inkFar)"/>
+
+            <!-- 3. 远空水墨归鸿（由近及远四点墨翼） -->
+            <g class="title-ink-geese" fill="none" stroke="#222629" stroke-linecap="round">
+              <path d="M180 158 Q187 150 194 156 Q201 149 208 155" stroke-width="1.45" opacity="0.62"/>
+              <path d="M204 141 Q210 135 215 140 Q221 134 227 139" stroke-width="1.25" opacity="0.48"/>
+              <path d="M224 150 Q228 145 233 149 Q238 144 243 148" stroke-width="1.1" opacity="0.36"/>
+              <path d="M235 130 Q239 126 243 129 Q247 125 251 128" stroke-width="0.95" opacity="0.28"/>
+            </g>
+
+            <!-- 4. 中景右峰与云隐九层飞檐水墨木塔 -->
+            <g fill="url(#inkPagoda)">
+              <!-- 塔刹 -->
+              <path d="M258 132 L259.2 154 L256.8 154 Z"/>
+              <circle cx="258" cy="138" r="2.1"/>
+              <!-- 第9~1层弧形起翘飞檐水墨剪影 -->
+              <path d="M245 156 Q258 151 271 156 L266 160 H250 Z"/>
+              <rect x="251" y="160" width="14" height="6"/>
+              <path d="M241 168 Q258 162 275 168 L269 172 H247 Z"/>
+              <rect x="248" y="172" width="20" height="7"/>
+              <path d="M237 181 Q258 175 279 181 L272 186 H244 Z"/>
+              <rect x="245" y="186" width="26" height="7"/>
+              <path d="M233 195 Q258 189 283 195 L275 200 H241 Z"/>
+              <rect x="242" y="200" width="32" height="8"/>
+              <path d="M229 210 Q258 203 287 210 L278 216 H238 Z"/>
+              <rect x="239" y="216" width="38" height="8"/>
+              <path d="M224 226 Q258 219 292 226 L282 232 H234 Z"/>
+              <rect x="236" y="232" width="44" height="9"/>
+              <path d="M219 243 Q258 235 297 243 L286 250 H230 Z"/>
+            </g>
+            <!-- 承塔奇峰与斧劈皴墨痕 + 留白飞瀑 -->
+            <path d="M152 465 C182 408 206 318 228 258 C242 236 266 236 284 260 C306 292 332 278 360 262 L360 465 Z" fill="url(#inkPeak)"/>
+            <path d="M238 264 C232 302 220 342 206 382 M274 268 C282 308 296 344 312 376" stroke="rgba(24,28,30,0.22)" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+            <!-- 山涧飞瀑留白 -->
+            <path d="M254 288 C252 318 255 348 251 384 M258 296 C257 324 259 350 256 378" stroke="rgba(248,244,234,0.72)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+
+            <!-- 5. 动态呼吸锁腰云烟（横穿古塔与奇峰之间） -->
+            <path class="title-ink-mist" d="M120 242 C182 228 242 252 312 236 C336 231 356 236 376 240 L376 286 C316 276 252 292 184 278 C152 272 132 266 120 242 Z" fill="url(#inkMistBand)"/>
+            <path class="title-ink-mist m2" d="M-16 356 C62 338 144 364 228 346 C288 334 334 348 376 342 L376 412 C302 398 216 418 128 402 C64 390 16 398 -16 356 Z" fill="url(#inkMistBand)"/>
+
+            <!-- 6. 左侧焦墨峭壁与水墨迎客苍松 -->
+            <path d="M0 545 L0 312 C24 316 44 334 58 364 C76 402 104 456 142 545 Z" fill="url(#inkCliff)"/>
+            <!-- 虬曲松干与松枝 -->
+            <path d="M0 374 C22 366 42 350 64 352 C82 353 98 344 114 336" fill="none" stroke="#1B1F21" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M44 356 C56 340 72 330 90 326 M68 351 C82 358 98 358 112 353 M24 366 C34 352 44 342 54 338" fill="none" stroke="#1F2426" stroke-width="1.8" stroke-linecap="round"/>
+            <!-- 浓淡墨晕松针团簇 -->
+            <g fill="#1D2224">
+              <ellipse cx="90" cy="323" rx="18" ry="5.5" opacity="0.72"/>
+              <ellipse cx="114" cy="333" rx="20" ry="6" opacity="0.78"/>
+              <ellipse cx="111" cy="351" rx="16" ry="5" opacity="0.62"/>
+              <ellipse cx="55" cy="335" rx="15" ry="5" opacity="0.66"/>
+              <ellipse cx="74" cy="339" rx="17" ry="5.5" opacity="0.50"/>
+            </g>
+
+            <!-- 7. 平远寒江水波与一叶蓑衣孤舟（避开中央按钮，清晰落于右侧江面） -->
+            <path d="M36 462 H124 M236 448 H332 M258 458 H344 M54 474 H112" stroke="rgba(36,42,46,0.20)" stroke-width="1" stroke-linecap="round"/>
+            <g transform="translate(268,438)" opacity="0.78">
+              <path d="M0 7 Q18 13 38 6 L33 10 H6 Z" fill="#1E2224"/>
+              <path d="M13 7 Q18 1 24 7" fill="none" stroke="#1E2224" stroke-width="1.2"/>
+              <circle cx="28" cy="4.2" r="1.5" fill="#1E2224"/>
+              <path d="M25 5.5 L31 5.5 L29.5 8.5 L26.5 8.5 Z" fill="#1E2224"/>
+              <path d="M30 7 L39 12" stroke="#1E2224" stroke-width="0.85" stroke-linecap="round"/>
+            </g>
+
+            <!-- 8. 底部寒江浓淡墨滩涂托底 -->
+            <path d="M0 640 L0 546 C64 532 126 558 196 554 C262 550 314 532 360 542 L360 640 Z" fill="url(#inkShoal)"/>
+            <path d="M0 640 L0 586 C82 574 156 596 244 588 C296 583 332 572 360 578 L360 640 Z" fill="rgba(24,28,30,0.24)"/>
+          </svg>
+
+          <!-- 左上留白书法落款（计白当黑，不压古塔） -->
+          <div class="title-main">
+            <div class="title-row">
+              <div class="title-col-left">
+                <h1 class="title-big" id="titleBig">榫卯登天</h1>
+              </div>
+              <div class="title-sub-wrap">
+                <div class="title-sub-row">
+                  <span class="title-sub-line"></span>
+                  <span class="title-sub">一榫一卯 · 叠出千年</span>
+                </div>
+                <span class="title-leisure-seal">大木作</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="title-actions">
+            <button type="button" class="seal-btn" id="btnStart">开 始 营 造</button>
+            <button type="button" class="paper-btn" id="btnCodex">营造图谱（0/8）</button>
+            <p class="title-best is-hidden" id="titleBest"></p>
+            <div class="judge-bar" id="judgeBar">
+              <button type="button" class="judge-btn" id="btnJudgeFloor8">从第8层开建</button>
+              <button type="button" class="judge-btn" id="btnJudgeCodex">全解锁图谱</button>
+              <button type="button" class="judge-btn" id="btnJudgeReset">重置初见</button>
+            </div>
+          </div>
+
+          <div class="title-corner-stamp" aria-hidden="true">营造</div>
+        </section>
+
+        <!-- 游戏舞台 -->
+        <section id="screenGame" class="screen stage">
+          <div class="sky-layer sky-dawn is-on" id="skyDawn"></div>
+          <div class="sky-layer sky-day" id="skyDay"></div>
+          <div class="sky-layer sky-dusk" id="skyDusk"></div>
+          <div class="sky-layer sky-night" id="skyNight"></div>
+          <div class="sky-grain"></div>
+          <!-- 低空晨曦朝阳 & 高空落霞夕照 -->
+          <div class="dawn-sun is-on" id="dawnSun"></div>
+          <svg class="dusk-sun" id="duskSun" viewBox="0 0 80 80" aria-hidden="true">
+            <circle cx="40" cy="40" r="34" fill="#F4A462" opacity="0.18"/>
+            <circle cx="40" cy="40" r="20" fill="#E86F48" opacity="0.72"/>
+            <path d="M6 46 Q26 42 48 45 Q64 47 76 44" stroke="#ECC494" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.78"/>
+            <path d="M14 53 Q36 50 66 52" stroke="#3E4460" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.45"/>
+          </svg>
+          <!-- 中空云海远峰（第3~7层显现，消除中高层空白） -->
+          <div class="mid-cloudsea" id="midCloudsea">
+            <svg viewBox="0 0 360 220" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="csPeak" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3B6E7C" stop-opacity="0.28"/><stop offset="65%" stop-color="#3B6E7C" stop-opacity="0.06"/><stop offset="100%" stop-color="#F0E7D4" stop-opacity="0"/></linearGradient>
+                <linearGradient id="csMist" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFDF7" stop-opacity="0"/><stop offset="45%" stop-color="#FFFDF7" stop-opacity="0.52"/><stop offset="100%" stop-color="#FFFDF7" stop-opacity="0"/></linearGradient>
+              </defs>
+              <path d="M0 170 L0 112 C48 86 92 94 138 118 C184 74 228 68 274 108 C308 88 336 86 360 98 L360 170 Z" fill="url(#csPeak)"/>
+              <path d="M-20 132 C46 114 114 126 184 118 C254 108 314 122 380 114 L380 190 L-20 190 Z" fill="url(#csMist)"/>
+            </svg>
+          </div>
+          <!-- 宋画游丝如意流云 + 水墨归鸿 -->
+          <div class="sky-clouds" id="skyClouds">
+            <svg class="cloud-svg cloud-1" viewBox="0 0 200 44" aria-hidden="true">
+              <path d="M6 30 C32 30 48 16 74 18 C92 8 118 10 134 21 C154 20 174 27 194 28 C168 32 142 30 116 29 C86 31 44 33 6 30 Z" fill="rgba(255,251,243,0.58)"/>
+              <path d="M24 26 C52 24 72 13 98 15 C116 17 136 25 168 26" stroke="rgba(255,252,246,0.78)" stroke-width="1.3" stroke-linecap="round"/>
+            </svg>
+            <svg class="cloud-svg cloud-2" viewBox="0 0 200 44" aria-hidden="true">
+              <path d="M10 28 C38 27 60 14 88 16 C112 18 134 26 184 27 C148 31 112 30 78 30 C48 31 28 30 10 28 Z" fill="rgba(255,251,243,0.50)"/>
+              <path d="M36 23 C64 16 92 16 126 24" stroke="rgba(255,252,246,0.68)" stroke-width="1.2" stroke-linecap="round"/>
+            </svg>
+            <svg class="cloud-svg cloud-3" viewBox="0 0 200 44" aria-hidden="true">
+              <path d="M14 26 C46 25 74 15 104 17 C130 19 152 25 188 26 C150 29 94 29 14 26 Z" fill="rgba(255,251,243,0.44)"/>
+            </svg>
+          </div>
+          <svg class="sky-geese" id="skyGeese" viewBox="0 0 84 36" aria-hidden="true">
+            <path d="M8 22 Q14 15 20 20 Q26 14 32 19" fill="none" stroke="rgba(41,34,29,0.55)" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M34 13 Q39 7 44 12 Q49 6 54 11" fill="none" stroke="rgba(41,34,29,0.46)" stroke-width="1.25" stroke-linecap="round"/>
+            <path d="M56 20 Q60 15 65 19 Q70 14 75 18" fill="none" stroke="rgba(41,34,29,0.38)" stroke-width="1.1" stroke-linecap="round"/>
+          </svg>
+          <!-- 九霄银河与传统二十八宿/北斗星官连线 -->
+          <div class="sky-stars" id="skyStars">
+            <div class="milky-way"></div>
+            <svg class="constellation-svg" viewBox="0 0 360 240" aria-hidden="true">
+              <!-- 北斗七星连线 -->
+              <path d="M38 66 L58 60 L76 69 L96 78 L102 100 L128 104 L134 82" fill="none" stroke="rgba(255,228,156,0.28)" stroke-width="0.9" stroke-dasharray="2 2"/>
+              <circle cx="38" cy="66" r="1.8" fill="#FFF7DE"/><circle cx="58" cy="60" r="1.7" fill="#FFF7DE"/><circle cx="76" cy="69" r="1.7" fill="#FFF7DE"/>
+              <circle cx="96" cy="78" r="1.6" fill="#FFE188"/><circle cx="102" cy="100" r="1.8" fill="#FFF7DE"/><circle cx="128" cy="104" r="1.9" fill="#FFF7DE"/><circle cx="134" cy="82" r="2.0" fill="#FFE188"/>
+              <!-- 苍龙心宿/角宿星官 -->
+              <path d="M188 42 L208 52 L226 48 L244 62" fill="none" stroke="rgba(255,228,156,0.24)" stroke-width="0.85"/>
+              <circle cx="188" cy="42" r="1.5" fill="#FFF7DE"/><circle cx="208" cy="52" r="2.2" fill="#FFD678"/><circle cx="226" cy="48" r="1.5" fill="#FFF7DE"/><circle cx="244" cy="62" r="1.4" fill="#FFF7DE"/>
+            </svg>
+            <svg class="moon-svg" viewBox="0 0 64 64" aria-hidden="true">
+              <circle cx="32" cy="32" r="30" fill="#F8E6B0" opacity="0.08"/>
+              <circle cx="32" cy="32" r="22" fill="#F8E6B0" opacity="0.16"/>
+              <circle cx="32" cy="32" r="14.5" fill="#FCF0C8" opacity="0.96"/>
+            </svg>
+            <span class="star-dot" style="top:34%;left:24%;animation-delay:1.1s"></span>
+            <span class="star-dot" style="top:29%;left:68%;animation-delay:.4s"></span>
+            <span class="star-dot" style="top:44%;left:14%;animation-delay:1.8s"></span>
+            <span class="star-dot" style="top:40%;left:82%;animation-delay:2.1s"></span>
+            <span class="firefly" style="top:66%;left:22%;animation-delay:.4s"></span>
+            <span class="firefly" style="top:58%;left:74%;animation-delay:2.3s"></span>
+            <span class="firefly" style="top:72%;left:48%;animation-delay:4.1s"></span>
+          </div>
+          <!-- 《瑞鹤图》九层落成瑞鹤掠月层 -->
+          <div class="cranes-layer" id="cranesLayer" aria-hidden="true">
+            <svg class="crane-svg crane-1" viewBox="0 0 52 32"><path d="M4 22 Q16 6 26 15 Q36 4 46 12 Q36 13 28 19 L49 16 L46 18 L25 21 L12 25 Z" fill="#FCF8EE"/><path d="M4 22 Q15 10 24 16" fill="none" stroke="#29221D" stroke-width="1.1"/><circle cx="47.5" cy="15.8" r="1.2" fill="#B63229"/></svg>
+            <svg class="crane-svg crane-2" viewBox="0 0 52 32"><path d="M4 20 Q16 7 26 15 Q35 6 45 13 Q35 14 28 19 L48 16 L45 18 L25 20 L11 23 Z" fill="#FAF4E6"/><path d="M5 20 Q15 11 24 16" fill="none" stroke="#29221D" stroke-width="1"/><circle cx="46.5" cy="15.8" r="1.1" fill="#B63229"/></svg>
+            <svg class="crane-svg crane-3" viewBox="0 0 52 32"><g transform="translate(52,0) scale(-1,1)"><path d="M4 21 Q16 6 26 15 Q36 5 46 12 Q36 13 28 19 L49 16 L46 18 L25 21 L12 24 Z" fill="#FCF8EE"/><path d="M4 21 Q15 10 24 16" fill="none" stroke="#29221D" stroke-width="1"/><circle cx="47.5" cy="15.8" r="1.1" fill="#B63229"/></g></svg>
+          </div>
+          <!-- 《千里江山》烟岚孤亭山水视差层 -->
+          <div class="game-mountains" id="gameMountains">
+            <svg viewBox="0 0 360 190" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="gmFar" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#215B6E" stop-opacity="0.46"/><stop offset="66%" stop-color="#6B9E96" stop-opacity="0.20"/><stop offset="100%" stop-color="#F0E7D4" stop-opacity="0"/></linearGradient>
+                <linearGradient id="gmMist" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FAF4E6" stop-opacity="0"/><stop offset="48%" stop-color="#FAF4E6" stop-opacity="0.68"/><stop offset="100%" stop-color="#F0E7D4" stop-opacity="0"/></linearGradient>
+                <linearGradient id="gmMid" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#338064" stop-opacity="0.68"/><stop offset="72%" stop-color="#6CA086" stop-opacity="0.32"/><stop offset="100%" stop-color="#F0E7D4" stop-opacity="0.05"/></linearGradient>
+                <linearGradient id="gmNear" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1B4B53" stop-opacity="0.84"/><stop offset="100%" stop-color="#255755" stop-opacity="0.92"/></linearGradient>
+              </defs>
+              <path d="M0 190 L0 104 C38 68 70 56 108 86 C142 40 176 28 212 76 C246 46 280 50 314 84 C334 70 348 66 360 72 L360 190 Z" fill="url(#gmFar)"/>
+              <path d="M0 86 C66 74 128 94 192 82 C256 70 312 88 360 78 L360 134 C302 124 244 138 180 128 C116 118 56 132 0 124 Z" fill="url(#gmMist)"/>
+              <path d="M0 190 L0 128 C46 96 86 96 128 122 C170 78 212 78 252 116 C288 92 324 96 360 118 L360 190 Z" fill="url(#gmMid)"/>
+              <path d="M0 128 C46 96 86 96 128 122 C170 78 212 78 252 116 C288 92 324 96 360 118" fill="none" stroke="#D2A838" stroke-width="0.9" opacity="0.28"/>
+              <path d="M0 190 L0 146 C50 124 98 138 152 164 C206 176 270 174 360 162 L360 190 Z" fill="url(#gmNear)"/>
+              <path d="M248 148 H318 M268 155 H336" stroke="rgba(240,231,212,0.36)" stroke-width="1" stroke-linecap="round"/>
+              <path d="M280 143 Q291 147.5 302 143 L298 145.8 H284 Z" fill="#163236" opacity="0.78"/>
+              <path d="M288 143 Q291 139 294 143" fill="none" stroke="#163236" stroke-width="0.95" opacity="0.74"/>
+              <path d="M38 134 C48 130 60 130 70 134 L65 136 H43 Z" fill="#163236" opacity="0.88"/>
+              <path d="M47 136 V143 M61 136 V143 M43 143 H65" stroke="#163236" stroke-width="1.2" opacity="0.88"/>
+            </svg>
+          </div>
+
+          <div class="world-scaler" id="worldScaler">
+            <div class="camera-rig" id="cameraRig">
+              <div class="axis-guide" id="axisGuide"></div>
+              <div class="tower-layer" id="towerLayer"></div>
+              <div class="debris-layer" id="debrisLayer"></div>
+              <div class="float-layer" id="floatLayer"></div>
+              <svg class="spire-el" id="spireEl" viewBox="0 0 48 64" aria-hidden="true">
+                <path d="M24 4 L24 60" stroke="#C89F2B" stroke-width="2.4" stroke-linecap="round"/>
+                <circle cx="24" cy="9" r="4.2" fill="#FFE188" stroke="#7A590D" stroke-width="1.2"/>
+                <path d="M18 18 L30 18 M16 24 L32 24 M14 30 L34 30 M12 36 L36 36 M11 42 L37 42" stroke="#D8AE38" stroke-width="2.1" stroke-linecap="round"/>
+                <path d="M8 60 L15 47 L33 47 L40 60 Z" fill="#C89F2B" stroke="#29221D" stroke-width="1.3"/>
+                <path d="M14 54 L34 54" stroke="#FFE188" stroke-width="1.2" opacity=".8"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="hud">
+            <div class="hud-left">
+              <div class="hud-floor-row">
+                <div class="hud-floor" id="hudFloor">未满一层</div>
+                <span class="hud-era" id="hudEra">汉</span>
+              </div>
+              <div class="hud-meters" id="hudMeters">3.0 米</div>
+            </div>
+            <div class="hud-combo" id="hudCombo">三连</div>
+            <div class="hud-right">
+              <button type="button" class="hud-btn" id="btnMute">声</button>
+              <button type="button" class="hud-btn" id="btnPause">停</button>
+            </div>
+          </div>
+
+          <div class="landmark-banner" id="landmarkBanner"></div>
+          <div class="era-toast" id="eraToast"></div>
+          <div class="tutorial-tip" id="tutorialTip"><span class="tip-main">点击落料 · 榫头对准卯眼</span><span class="tip-sub">手机轻触画卷 · 电脑按空格键</span></div>
+          <div class="seal-complete" id="sealComplete">落成</div>
+          <div class="victory-bar" id="victoryBar">
+            <button type="button" class="seal-btn" id="btnVictoryResult">查看营造帖</button>
+            <button type="button" class="paper-btn" id="btnContinueEndless">继续登天</button>
+          </div>
+        </section>
+
+        <!-- 暂停弹窗 -->
+        <div class="overlay" id="overlayPause">
+          <div class="modal-card">
+            <h2 class="modal-title">暂 停</h2>
+            <p class="modal-text">塔已静止，静心观卯。</p>
+            <div class="modal-actions">
+              <button type="button" class="paper-btn" id="btnResume">继 续 营 造</button>
+              <button type="button" class="paper-btn" id="btnRestartFromPause">从 头 再 建</button>
+              <button type="button" class="paper-btn" id="btnHomeFromPause">返 回 首 页</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 营造帖：古籍朱丝栏题记海报 -->
+        <div class="overlay" id="overlayResult">
+          <div class="result-card">
+            <div class="result-inner">
+              <div class="stamp-new" id="stampNew">新<br />纪录</div>
+              <div class="result-header">
+                <div class="result-label">大 木 作 · 营 造 帖</div>
+                <div class="result-name" id="resName">「青云塔」</div>
+              </div>
+              <div class="result-block">
+                <div class="result-stats">
+                  <div class="result-row"><span class="result-key">层数</span><span class="result-val" id="resFloors">未满一层</span></div>
+                  <div class="result-row"><span class="result-key">高度</span><span class="result-val" id="resMeters">3.0 米</span></div>
+                  <div class="result-row"><span class="result-key">严丝合缝</span><span class="result-val" id="resPerfects">零次</span></div>
+                  <div class="result-row"><span class="result-key">最长连击</span><span class="result-val" id="resCombo">零连</span></div>
+                </div>
+                <div class="result-tower" id="resTower"></div>
+              </div>
+              <div class="result-verdict">
+                <div class="result-landmark" id="resLandmark">初立基业</div>
+                <p class="result-next-hint" id="resNextHint"></p>
+                <div class="result-rank" id="resRank">学徒 · 刨木花</div>
+                <p class="result-note" id="resNote">尺墨初执，尚须静心观卯。</p>
+                <div class="result-seal">榫卯登天</div>
+              </div>
+              <div class="share-box" id="shareBox">
+                <div class="share-text" id="shareText"></div>
+                <div class="share-hint">长按或选中上方文字复制</div>
+              </div>
+              <div class="result-actions">
+                <button type="button" class="seal-btn" id="btnAgain">再 来 一 座</button>
+                <div class="result-sub-actions">
+                  <button type="button" class="paper-btn" id="btnShare">留存战绩</button>
+                  <button type="button" class="paper-btn" id="btnCodexFromResult">营造图谱</button>
+                  <button type="button" class="paper-btn" id="btnHomeFromResult">返回首页</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 8 张大木作营造图谱底部卷轴抽屉 -->
+        <div class="overlay overlay-codex" id="overlayCodex">
+          <div class="codex-drawer">
+            <div class="codex-head">
+              <span class="codex-title" id="codexTitle">营造图谱（0/8）</span>
+              <button type="button" class="codex-close" id="btnCloseCodex">✕</button>
+            </div>
+            <div class="codex-grid" id="codexGrid"></div>
+            <div class="codex-foot">古建高度采自公开建筑史常规通高资料</div>
+          </div>
+        </div>
+
+      </div>
+      <div class="rod bottom"></div>
+    </div>
+  </div>
+
+  <script>
+    // === [SECTION 3: GAME_DATA] ===
+    const GAME_DATA = {
+      config: {
+        STAGE_W: 360,
+        BASE_W: 220,
+        BASE_H: 36,
+        INIT_W: 200,
+        MAX_W: 200,
+        MIN_W: 18,
+        HOVER_GAP: 14,
+        PERFECT_TOL: 6,
+        BASE_SPEED: 150,
+        SPEED_STEP: 12,
+        MAX_SPEED: 330,
+        INPUT_LOCK_MS: 150,
+        STAGE_BOTTOM: 86,
+        CAMERA_KEEP: 0.54,
+        VICTORY_BLOCKS: 27,
+        PRUNE_THRESHOLD: 45,
+        PRUNE_KEEP_BELOW: 36
+      },
+      saveKey: "sunmao_save_v1",
+      blockCycle: [
+        { type: "pillar", name: "柱枋", h: 34 },
+        { type: "dougong", name: "斗拱", h: 22 },
+        { type: "eave", name: "屋檐", h: 28 }
+      ],
+      eras: [
+        { minFloor: 0, cls: "era-han",  tag: "汉",   notice: "" },
+        { minFloor: 2, cls: "era-tang", tag: "唐",   notice: "入唐 · 雄浑" },
+        { minFloor: 4, cls: "era-song", tag: "宋",   notice: "入宋 · 雅致" },
+        { minFloor: 6, cls: "era-ming", tag: "明清", notice: "入明清 · 华丽" },
+        { minFloor: 8, cls: "era-sky",  tag: "登天", notice: "登天 · 辉煌" }
+      ],
+      landmarks: [
+        { id: "yueyang",  name: "岳阳楼",   meters: 19.4,  msg: "🏯 超越 岳阳楼 · 19.4 米" },
+        { id: "qinian",   name: "祈年殿",   meters: 38.0,  msg: "🏯 超越 祈年殿 · 38.0 米" },
+        { id: "huanghe",  name: "黄鹤楼",   meters: 51.4,  msg: "🏯 超越 黄鹤楼 · 51.4 米" },
+        { id: "tengwang", name: "滕王阁",   meters: 57.5,  msg: "🏯 超越 滕王阁 · 57.5 米" },
+        { id: "dayanta",  name: "大雁塔",   meters: 64.5,  msg: "🏯 超越 大雁塔 · 64.5 米" },
+        { id: "yingxian", name: "应县木塔", meters: 67.31, msg: "🏯 超越 应县木塔 · 67.31 米" },
+        { id: "guanque",  name: "鹳雀楼",   meters: 73.9,  msg: "🏯 超越 鹳雀楼 · 73.9 米" },
+        { id: "kaiyuan",  name: "开元寺塔", meters: 83.7,  msg: "🏯 超越 开元寺塔 · 83.7 米" },
+        { id: "clouds",   name: "云端百米", meters: 100.0, msg: "☁️ 破百入云 · 摘星可及" },
+        { id: "lingxu",   name: "凌虚百二", meters: 120.0, msg: "☁️ 凌虚御风 · 俯瞰山河（120 米）" },
+        { id: "zhaixing", name: "摘星百五", meters: 150.0, msg: "✨ 手可摘星 · 天工开物（150 米）" }
+      ],
+      nameChars: ["青", "云", "凌", "霄", "望", "月", "栖", "霞", "听", "雨", "观", "澜", "揽", "星", "紫", "金"],
+      codexNums: ["壹", "贰", "叁", "肆", "伍", "陆", "柒", "捌"],
+      codex: [
+        { id: "zhisun", name: "直榫", cond: "首次严丝合缝解锁",
+          desc: "古建木构最基础的节点，构件一端削出方形榫头，直插另一构件卯眼之中，不靠铁钉而以木纹咬合承重。",
+          art: '<rect x="6" y="13" width="22" height="14" fill="rgba(30,91,116,.12)" stroke="#1E5B74"/><rect x="28" y="17" width="12" height="6" fill="rgba(200,159,43,.45)" stroke="#B63229"/><path d="M36 10 H54 V30 H36 V23 H42 V17 H36 Z" fill="rgba(30,91,116,.10)" stroke="#1E5B74"/>' },
+        { id: "yanwei", name: "燕尾榫", cond: "单局连击达三次解锁",
+          desc: "榫头端宽颈窄、形如燕尾，嵌入梯形卯口后越拉越紧，抗拉脱能力极强，常用于梁枋交接的关键节点。",
+          art: '<rect x="6" y="13" width="20" height="14" fill="rgba(30,91,116,.12)" stroke="#1E5B74"/><path d="M26 17 L37 13 V27 L26 23 Z" fill="rgba(200,159,43,.48)" stroke="#B63229"/><path d="M38 10 H54 V30 H38 L44 24 V16 Z" fill="rgba(30,91,116,.10)" stroke="#1E5B74"/>' },
+        { id: "dougong", name: "斗拱", cond: "首次触发斗拱出挑解锁",
+          desc: "由方形“斗”与弓形“拱”层层叠架而成，既能将沉重屋檐向外挑出遮雨，又能在地震时借微动耗散冲击力。",
+          art: '<rect x="23" y="27" width="14" height="8" fill="rgba(182,50,41,.22)" stroke="#1E5B74"/><path d="M13 21 H47 V27 H13 Z" fill="rgba(56,133,106,.24)" stroke="#1E5B74"/><path d="M7 13 H53 V19 H7 Z" fill="rgba(200,159,43,.34)" stroke="#1E5B74"/><path d="M17 19 V21 M30 19 V21 M43 19 V21 M26 27 V35 M34 27 V35" stroke="#1E5B74"/>' },
+        { id: "tailiang", name: "抬梁构架", cond: "落成第三层解锁",
+          desc: "柱上承梁、梁上立短柱再承上梁的经典木构体系，可营造高阔无柱的室内空间，是北方殿堂与木塔的骨架。",
+          art: '<path d="M6 34 H54" stroke="#8C5837"/><path d="M11 34 V17 M49 34 V17" stroke="#B63229" stroke-width="2.2"/><path d="M6 17 H54" stroke="#1E5B74" stroke-width="2"/><path d="M19 17 V11 M41 17 V11" stroke="#C89F2B" stroke-width="1.8"/><path d="M14 11 H46 M30 11 V5" stroke="#1E5B74" stroke-width="1.8"/>' },
+        { id: "feiyan", name: "飞檐翼角", cond: "落成第五层解锁",
+          desc: "屋檐四角借角梁与翼角椽优雅上翘，既把雨水抛向远处保护木柱防潮，又赋予古建凌空欲飞的韵律之美。",
+          art: '<path d="M4 13 Q16 23 30 22 Q44 23 56 13 L48 25 H12 Z" fill="rgba(30,91,116,.18)" stroke="#1E5B74"/><path d="M4 13 Q16 23 30 22 Q44 23 56 13" stroke="#C89F2B" stroke-width="2"/><path d="M16 25 V35 M44 25 V35 M12 35 H48" stroke="#B63229"/>' },
+        { id: "tacha", name: "塔刹", cond: "单局连击达六次解锁",
+          desc: "矗立于古塔最顶端的冠饰，多由刹座、相轮与宝珠组成，既是整座建筑的视觉收束，古代也兼具避雷功用。",
+          art: '<path d="M30 5 V35" stroke="#C89F2B" stroke-width="2"/><circle cx="30" cy="8" r="3" fill="rgba(200,159,43,.55)" stroke="#B63229"/><path d="M24 14 H36 M22 19 H38 M20 24 H40" stroke="#1E5B74" stroke-width="1.8"/><path d="M15 35 L22 29 H38 L45 35 Z" fill="rgba(200,159,43,.32)" stroke="#1E5B74"/>' },
+        { id: "yingxian", name: "应县木塔", cond: "九层落成解锁",
+          desc: "位于山西应县，建于辽清宁二年（1056年），通高67.31米，全塔纯木榫卯与五十余种斗拱叠构，千年不倒。",
+          art: '<path d="M30 4 V11" stroke="#C89F2B" stroke-width="1.8"/><polygon points="22,11 38,11 42,16 18,16" fill="rgba(200,159,43,.34)" stroke="#1E5B74"/><polygon points="18,19 42,19 46,24 14,24" fill="rgba(56,133,106,.24)" stroke="#1E5B74"/><polygon points="14,27 46,27 50,32 10,32" fill="rgba(30,91,116,.20)" stroke="#1E5B74"/><path d="M22 16 V36 M38 16 V36 M8 36 H52" stroke="#B63229"/>' },
+        { id: "yingzao", name: "《营造法式》", cond: "塔高突破 100 米解锁",
+          desc: "北宋将作监李诫奉敕编修的官修建筑典籍，确立“以材为祖”的模数制度，使斗拱、梁枋与殿宇营造有法可依。",
+          art: '<rect x="13" y="7" width="34" height="27" rx="1.5" fill="rgba(200,159,43,.16)" stroke="#1E5B74"/><path d="M21 7 V34" stroke="#B63229"/><path d="M27 14 H41 M27 20 H41 M27 26 H36" stroke="#1E5B74"/><rect x="16" y="13" width="2.5" height="6" fill="#B63229" stroke="none"/>' }
+      ],
+      ranks: [
+        { min: 0, max: 1, name: "学徒 · 刨木花", note: "尺墨初执，尚须静心观卯。" },
+        { min: 2, max: 3, name: "木匠 · 能立柱", note: "柱枋已稳，初见殿阁气象。" },
+        { min: 4, max: 5, name: "大木作 · 会架梁", note: "斗拱承挑，已有匠师法度。" },
+        { min: 6, max: 8, name: "都料匠 · 掌营造", note: "层楼叠翠，距九层仅一步之遥。" },
+        { min: 9, max: 9, name: "鲁班再世 · 九层落成", note: "一榫一卯不施寸钉，终成九层木塔！" },
+        { min: 10, max: 999, name: "天工 · 登天之塔", note: "凌云摘星，古今匠作皆为叹服。" }
+      ]
+    };
+
+    // === [SECTION 4: SAFE STORAGE, UTILS & SOUND FX] ===
+    const SafeStorage = {
+      _mem: {},
+      get: function (key, fallback) {
+        try {
+          var raw = window.localStorage.getItem(key);
+          if (raw) {
+            var val = JSON.parse(raw);
+            if (val && typeof val === "object") return val;
+          }
+          return fallback;
+        } catch (e) {
+          return this._mem[key] !== undefined ? this._mem[key] : fallback;
+        }
+      },
+      set: function (key, val) {
+        this._mem[key] = val;
+        try { window.localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+      }
+    };
+
+    function toCnNum(n) {
+      var d = ["零", "一", "二", "三", "四", "五", "六", "七", "八", "九"];
+      if (n < 0) return String(n);
+      if (n < 10) return d[n];
+      if (n < 20) return "十" + (n % 10 ? d[n % 10] : "");
+      if (n < 100) return d[Math.floor(n / 10)] + "十" + (n % 10 ? d[n % 10] : "");
+      return String(n);
+    }
+
+    var HAS_TOUCHED = false;
+    function safeVibrate(ms) {
+      if (!HAS_TOUCHED) return;
+      try { if (navigator && typeof navigator.vibrate === "function") navigator.vibrate(ms); } catch (e) {}
+    }
+
+    const SoundFX = {
+      ctx: null,
+      muted: false,
+      penta: [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50, 1174.66, 1318.51, 1567.98, 1760.00],
+      init: function () {
+        if (this.ctx) return;
+        try {
+          var AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) this.ctx = new AC();
+        } catch (e) {}
+      },
+      _ready: function () {
+        if (this.muted) return false;
+        this.init();
+        if (!this.ctx) return false;
+        try { if (this.ctx.state === "suspended") this.ctx.resume(); } catch (e) {}
+        return true;
+      },
+      _tone: function (freq, endFreq, dur, type, vol, delay) {
+        if (!this._ready()) return;
+        try {
+          var t0 = this.ctx.currentTime + (delay || 0);
+          var osc = this.ctx.createOscillator();
+          var g = this.ctx.createGain();
+          var v = Math.min(0.28, vol || 0.16);
+          osc.type = type || "sine";
+          osc.frequency.setValueAtTime(freq, t0);
+          if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, t0 + dur);
+          g.gain.setValueAtTime(v, t0);
+          g.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+          osc.connect(g);
+          g.connect(this.ctx.destination);
+          osc.start(t0);
+          osc.stop(t0 + dur);
+        } catch (e) {}
+      },
+      wood: function () { this._tone(760, 420, 0.085, "sine", 0.22, 0); },
+      tap: function () { this._tone(540, 380, 0.045, "sine", 0.09, 0); },
+      splinter: function () {
+        if (!this._ready()) return;
+        try {
+          var sr = this.ctx.sampleRate || 44100;
+          var len = Math.floor(sr * 0.055);
+          var buf = this.ctx.createBuffer(1, len, sr);
+          var data = buf.getChannelData(0);
+          for (var i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / len);
+          var src = this.ctx.createBufferSource();
+          var flt = this.ctx.createBiquadFilter();
+          var g = this.ctx.createGain();
+          src.buffer = buf;
+          flt.type = "bandpass";
+          flt.frequency.value = 1800;
+          g.gain.value = 0.11;
+          src.connect(flt); flt.connect(g); g.connect(this.ctx.destination);
+          src.start();
+        } catch (e) {}
+      },
+      perfect: function (combo) {
+        var idx = Math.min(this.penta.length - 1, Math.max(0, (combo || 1) - 1));
+        var f = this.penta[idx];
+        this._tone(f, null, 0.55, "triangle", 0.20, 0);
+        this._tone(f * 2.76, null, 0.75, "sine", 0.07, 0);
+      },
+      floorDone: function () {
+        var self = this;
+        [1318.5, 1568.0, 2093.0].forEach(function (f, i) { self._tone(f, null, 0.45, "sine", 0.11, i * 0.065); });
+      },
+      collapse: function () {
+        this._tone(110, 42, 0.55, "sawtooth", 0.18, 0);
+        this._tone(82, 36, 0.45, "triangle", 0.16, 0.05);
+      },
+      victory: function () {
+        var self = this;
+        this._tone(220, null, 1.35, "sine", 0.20, 0);
+        this._tone(554.37, null, 1.05, "sine", 0.08, 0);
+        [523.25, 587.33, 659.25, 783.99, 1046.5].forEach(function (f, i) {
+          self._tone(f, null, 0.5, "triangle", 0.14, 0.18 + i * 0.09);
+        });
+      }
+    };
+
+    // === [SECTION 5: CORE GAME ENGINE] ===
+    const GameEngine = (function () {
+      var CFG = GAME_DATA.config;
+      var el = {
+        title: document.getElementById("screenTitle"),
+        game: document.getElementById("screenGame"),
+        stage: document.getElementById("screenGame"),
+        worldScaler: document.getElementById("worldScaler"),
+        rig: document.getElementById("cameraRig"),
+        axisGuide: document.getElementById("axisGuide"),
+        tower: document.getElementById("towerLayer"),
+        debris: document.getElementById("debrisLayer"),
+        floats: document.getElementById("floatLayer"),
+        spire: document.getElementById("spireEl"),
+        skyDawn: document.getElementById("skyDawn"),
+        skyDay: document.getElementById("skyDay"),
+        skyDusk: document.getElementById("skyDusk"),
+        skyNight: document.getElementById("skyNight"),
+        dawnSun: document.getElementById("dawnSun"),
+        duskSun: document.getElementById("duskSun"),
+        midCloudsea: document.getElementById("midCloudsea"),
+        skyClouds: document.getElementById("skyClouds"),
+        skyGeese: document.getElementById("skyGeese"),
+        skyStars: document.getElementById("skyStars"),
+        cranes: document.getElementById("cranesLayer"),
+        mountains: document.getElementById("gameMountains"),
+        hudFloor: document.getElementById("hudFloor"),
+        hudEra: document.getElementById("hudEra"),
+        hudMeters: document.getElementById("hudMeters"),
+        hudCombo: document.getElementById("hudCombo"),
+        landmarkBanner: document.getElementById("landmarkBanner"),
+        eraToast: document.getElementById("eraToast"),
+        tip: document.getElementById("tutorialTip"),
+        sealComplete: document.getElementById("sealComplete"),
+        victoryBar: document.getElementById("victoryBar"),
+        btnMute: document.getElementById("btnMute"),
+        btnMuteTitle: document.getElementById("btnMuteTitle"),
+        btnPause: document.getElementById("btnPause"),
+        overlayPause: document.getElementById("overlayPause"),
+        overlayResult: document.getElementById("overlayResult"),
+        overlayCodex: document.getElementById("overlayCodex"),
+        codexTitle: document.getElementById("codexTitle"),
+        codexGrid: document.getElementById("codexGrid"),
+        resName: document.getElementById("resName"),
+        resFloors: document.getElementById("resFloors"),
+        resMeters: document.getElementById("resMeters"),
+        resPerfects: document.getElementById("resPerfects"),
+        resCombo: document.getElementById("resCombo"),
+        resTower: document.getElementById("resTower"),
+        resLandmark: document.getElementById("resLandmark"),
+        resNextHint: document.getElementById("resNextHint"),
+        resRank: document.getElementById("resRank"),
+        resNote: document.getElementById("resNote"),
+        shareBox: document.getElementById("shareBox"),
+        shareText: document.getElementById("shareText"),
+        stampNew: document.getElementById("stampNew"),
+        titleBest: document.getElementById("titleBest"),
+        btnCodex: document.getElementById("btnCodex")
+      };
+
+      var state = {
+        phase: "TITLE",
+        blocks: [],
+        placedCount: 0,
+        floors: 0,
+        meters: 3.0,
+        combo: 0,
+        maxCombo: 0,
+        perfects: 0,
+        endlessMode: false,
+        active: null,
+        cameraY: 0,
+        scale: 1,
+        stageH: 640,
+        lastEraCls: "era-han",
+        passedLandmarks: [],
+        lockUntil: 0,
+        lastFrameTs: 0,
+        rafId: 0,
+        towerName: "",
+        victoryTimers: [],
+        victoryStartedAt: 0,
+        victoryReady: false,
+        bannerQueue: [],
+        bannerRunning: false,
+        bannerTimer: 0,
+        eraTimer: 0
+      };
+
+      var save = loadSave();
+
+      function loadSave() {
+        var s = SafeStorage.get(GAME_DATA.saveKey, null);
+        if (!s || typeof s !== "object") s = {};
+        if (!s.best || typeof s.best !== "object") s.best = {};
+        return {
+          best: {
+            floors: Number(s.best.floors) || 0,
+            meters: Number(s.best.meters) || 0,
+            perfects: Number(s.best.perfects) || 0,
+            maxCombo: Number(s.best.maxCombo) || 0
+          },
+          codex: Array.isArray(s.codex) ? s.codex : [],
+          muted: !!s.muted,
+          tutorialDone: !!s.tutorialDone
+        };
+      }
+
+      function persist() {
+        SafeStorage.set(GAME_DATA.saveKey, {
+          best: save.best,
+          codex: save.codex,
+          muted: save.muted,
+          tutorialDone: save.tutorialDone
+        });
+      }
+
+      function metersNow() { return +(3 + state.placedCount * 2.4).toFixed(1); }
+
+      function getEraByFloor(floorIdx) {
+        var list = GAME_DATA.eras;
+        var chosen = list[0];
+        for (var i = 0; i < list.length; i++) {
+          if (floorIdx >= list[i].minFloor) chosen = list[i];
+        }
+        return chosen;
+      }
+
+      function randomTowerName() {
+        var pool = GAME_DATA.nameChars.slice();
+        var a = pool.splice(Math.floor(Math.random() * pool.length), 1)[0];
+        var b = pool.splice(Math.floor(Math.random() * pool.length), 1)[0];
+        return "「" + a + b + "塔」";
+      }
+
+      function clearCollapseFx() {
+        var oldFx = el.stage.querySelector(".collapse-fx");
+        if (oldFx && oldFx.parentNode) oldFx.parentNode.removeChild(oldFx);
+      }
+
+      function clearVictoryTimers() {
+        for (var i = 0; i < state.victoryTimers.length; i++) window.clearTimeout(state.victoryTimers[i]);
+        state.victoryTimers = [];
+      }
+
+      function clearBannerQueue() {
+        if (state.bannerTimer) window.clearTimeout(state.bannerTimer);
+        state.bannerTimer = 0;
+        state.bannerQueue = [];
+        state.bannerRunning = false;
+        el.landmarkBanner.classList.remove("is-on");
+      }
+
+      function pumpBannerQueue() {
+        if (state.bannerRunning || state.bannerQueue.length === 0) return;
+        state.bannerRunning = true;
+        el.landmarkBanner.textContent = state.bannerQueue.shift();
+        el.landmarkBanner.classList.add("is-on");
+        state.bannerTimer = window.setTimeout(function () {
+          el.landmarkBanner.classList.remove("is-on");
+          state.bannerTimer = window.setTimeout(function () {
+            state.bannerRunning = false;
+            pumpBannerQueue();
+          }, 260);
+        }, 2100);
+      }
+
+      function queueBanner(msg) {
+        if (!msg) return;
+        state.bannerQueue.push(msg);
+        pumpBannerQueue();
+      }
+
+      function applySky(floorNum, forceNight) {
+        var mode = "dawn";
+        if (forceNight || floorNum >= 8) mode = "night";
+        else if (floorNum >= 6) mode = "dusk";
+        else if (floorNum >= 3) mode = "day";
+        el.skyDawn.classList.toggle("is-on", mode === "dawn");
+        el.skyDay.classList.toggle("is-on", mode === "day");
+        el.skyDusk.classList.toggle("is-on", mode === "dusk");
+        el.skyNight.classList.toggle("is-on", mode === "night");
+        if (el.dawnSun) el.dawnSun.classList.toggle("is-on", mode === "dawn");
+        if (el.duskSun) el.duskSun.classList.toggle("is-on", mode === "dusk");
+        if (el.midCloudsea) el.midCloudsea.classList.toggle("is-on", mode === "day" || mode === "dusk");
+        if (el.skyGeese) el.skyGeese.classList.toggle("is-on", mode === "day");
+        el.skyClouds.classList.toggle("is-on", mode === "dawn" || mode === "day" || mode === "dusk");
+        el.skyStars.classList.toggle("is-on", mode === "night");
+        el.stage.classList.toggle("is-dark-hud", mode === "night" || mode === "dusk");
+      }
+
+      function showEraToast(text) {
+        if (!text) return;
+        if (state.eraTimer) window.clearTimeout(state.eraTimer);
+        el.eraToast.textContent = text;
+        el.eraToast.classList.add("is-on");
+        state.eraTimer = window.setTimeout(function () { el.eraToast.classList.remove("is-on"); }, 1500);
+      }
+
+      function hasCodex(id) { return save.codex.indexOf(id) !== -1; }
+
+      function unlockCodex(id) {
+        if (hasCodex(id)) return false;
+        save.codex.push(id);
+        persist();
+        refreshCodexBadge();
+        for (var i = 0; i < GAME_DATA.codex.length; i++) {
+          if (GAME_DATA.codex[i].id === id) {
+            queueBanner("📖 图谱解锁：" + GAME_DATA.codex[i].name);
+            break;
+          }
+        }
+        return true;
+      }
+
+      function checkCodexUnlocks(evt) {
+        if (evt && evt.perfects > 0) unlockCodex("zhisun");
+        if (state.maxCombo >= 3) unlockCodex("yanwei");
+        if (evt && evt.outreach) unlockCodex("dougong");
+        if (state.floors >= 3) unlockCodex("tailiang");
+        if (state.floors >= 5) unlockCodex("feiyan");
+        if (state.maxCombo >= 6) unlockCodex("tacha");
+        if (state.floors >= 9) unlockCodex("yingxian");
+        if (state.meters >= 100) unlockCodex("yingzao");
+      }
+
+      function refreshCodexBadge() {
+        var n = save.codex.length;
+        if (el.btnCodex) el.btnCodex.textContent = "营造图谱（" + n + "/8）";
+        if (el.codexTitle) el.codexTitle.textContent = "营造图谱（" + n + "/8）";
+      }
+
+      function renderCodex() {
+        if (!el.codexGrid) return;
+        var html = "";
+        for (var i = 0; i < GAME_DATA.codex.length; i++) {
+          var c = GAME_DATA.codex[i];
+          var idxLabel = GAME_DATA.codexNums[i] || String(i + 1);
+          if (hasCodex(c.id)) {
+            html += '<div class="codex-card is-unlocked">'
+              + '<span class="codex-idx">' + idxLabel + '</span>'
+              + '<div class="codex-art"><svg viewBox="0 0 60 40" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' + c.art + '</svg></div>'
+              + '<div class="codex-name">' + c.name + '</div>'
+              + '<div class="codex-desc">' + c.desc + '</div>'
+              + '</div>';
+          } else {
+            html += '<div class="codex-card is-locked">'
+              + '<span class="codex-idx">' + idxLabel + '</span>'
+              + '<div class="codex-lock">？</div>'
+              + '<div class="codex-name">' + c.name + '</div>'
+              + '<div class="codex-cond">' + c.cond + '</div>'
+              + '</div>';
+          }
+        }
+        el.codexGrid.innerHTML = html;
+      }
+
+      function openCodex() {
+        refreshCodexBadge();
+        renderCodex();
+        el.overlayCodex.classList.add("is-open");
+      }
+
+      function buildTowerShadowSvg() {
+        var list = state.blocks;
+        if (!list.length) return "";
+        var hasSpire = state.floors >= 9;
+        var totalH = hasSpire ? 44 : 8;
+        for (var i = 0; i < list.length; i++) totalH += list[i].h;
+        var w = 84;
+        var h = Math.max(54, Math.min(130, Math.round(totalH * 0.16 + 24)));
+        var sx = w / 256;
+        var sy = (h - 6) / totalH;
+        var parts = "";
+        var cy = h - 3;
+        var topCx = w / 2;
+        for (var j = 0; j < list.length; j++) {
+          var b = list[j];
+          var bw = Math.max(2.5, b.w * sx);
+          var bh = Math.max(1.4, b.h * sy);
+          cy -= bh;
+          var cxPx = w / 2 + (b.cx - 180) * sx;
+          topCx = cxPx;
+          if (b.type === "eave") {
+            var ew = bw + 7;
+            var ex1 = cxPx - ew / 2;
+            var ex2 = cxPx + ew / 2;
+            var topW = bw * 0.88;
+            parts += '<polygon points="' + (cxPx - topW / 2).toFixed(1) + ',' + cy.toFixed(1) + ' '
+              + (cxPx + topW / 2).toFixed(1) + ',' + cy.toFixed(1) + ' '
+              + ex2.toFixed(1) + ',' + (cy + bh).toFixed(1) + ' '
+              + ex1.toFixed(1) + ',' + (cy + bh).toFixed(1) + '" fill="#C89F2B"/>';
+          } else {
+            var fill = b.type === "base" ? "#8E8577" : (b.type === "dougong" ? "#2E6A6E" : "#3E2E24");
+            parts += '<rect x="' + (cxPx - bw / 2).toFixed(1) + '" y="' + cy.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + (bh + 0.3).toFixed(1) + '" fill="' + fill + '"/>';
+          }
+        }
+        if (hasSpire) {
+          var spH = Math.max(10, 36 * sy);
+          parts += '<path d="M' + topCx.toFixed(1) + ' ' + (cy - spH).toFixed(1) + ' L' + topCx.toFixed(1) + ' ' + cy.toFixed(1) + '" stroke="#C89F2B" stroke-width="1.6"/>'
+            + '<circle cx="' + topCx.toFixed(1) + '" cy="' + (cy - spH + 1.5).toFixed(1) + '" r="1.8" fill="#B63229"/>';
+        }
+        return '<svg width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '" aria-hidden="true">' + parts + '</svg>';
+      }
+
+      function getRank(floorNum) {
+        var list = GAME_DATA.ranks;
+        for (var i = 0; i < list.length; i++) {
+          if (floorNum >= list[i].min && floorNum <= list[i].max) return list[i];
+        }
+        return list[list.length - 1];
+      }
+
+      function checkLandmarks(m) {
+        var list = GAME_DATA.landmarks;
+        for (var i = 0; i < list.length; i++) {
+          var lm = list[i];
+          if (m >= lm.meters && state.passedLandmarks.indexOf(lm.id) === -1) {
+            state.passedLandmarks.push(lm.id);
+            queueBanner(lm.msg);
+          }
+        }
+      }
+
+      function buildNextHint(m) {
+        var list = GAME_DATA.landmarks;
+        for (var i = 0; i < list.length; i++) {
+          if (list[i].meters > m) {
+            return "距超越 " + list[i].name + " 仅差 " + (list[i].meters - m).toFixed(1) + " 米";
+          }
+        }
+        return "已凌驾历代名塔之上，天工莫及";
+      }
+
+      function getHighestLandmark(m) {
+        var list = GAME_DATA.landmarks;
+        var hit = null;
+        for (var i = 0; i < list.length; i++) {
+          if (m >= list[i].meters) hit = list[i];
+        }
+        return hit;
+      }
+
+      function resizeStage() {
+        var rect = el.stage.getBoundingClientRect();
+        var sw = rect.width || 360;
+        var sh = rect.height || 640;
+        state.scale = sw / CFG.STAGE_W;
+        state.stageH = sh / state.scale;
+        el.worldScaler.style.height = state.stageH.toFixed(1) + "px";
+        el.worldScaler.style.transform = "scale(" + state.scale.toFixed(4) + ")";
+        if (state.phase === "VICTORY" && state.victoryReady) applyVictoryZoom();
+        else applyCamera();
+      }
+
+      function applyCamera() {
+        el.rig.style.transform = "translateY(" + state.cameraY.toFixed(1) + "px) scale(1)";
+        el.mountains.style.transform = "translateY(" + (state.cameraY * 0.28).toFixed(1) + "px)";
+        if (el.dawnSun) el.dawnSun.style.transform = "translateY(" + (-state.cameraY * 0.14).toFixed(1) + "px)";
+        if (el.midCloudsea) el.midCloudsea.style.transform = "translateY(" + (state.cameraY * 0.08).toFixed(1) + "px)";
+      }
+
+      function updateCamera() {
+        var top = state.blocks[state.blocks.length - 1];
+        if (!top) return;
+        var topY = top.y + top.h;
+        state.cameraY = Math.max(0, CFG.STAGE_BOTTOM + topY - state.stageH * CFG.CAMERA_KEEP);
+        applyCamera();
+      }
+
+      function resetCameraInstant() {
+        state.cameraY = 0;
+        el.rig.classList.remove("is-victory-zoom");
+        el.mountains.classList.remove("is-victory");
+        el.rig.style.transition = "none";
+        el.rig.style.transform = "translateY(0px) scale(1)";
+        el.mountains.style.transform = "translateY(0px)";
+        el.rig.offsetHeight;
+        el.rig.style.transition = "";
+      }
+
+      function updateAxisGuide(prev, show) {
+        if (!el.axisGuide) return;
+        if (!show || !prev) {
+          el.axisGuide.classList.remove("is-on", "is-aligned");
+          return;
+        }
+        el.axisGuide.style.left = prev.cx.toFixed(1) + "px";
+        el.axisGuide.style.bottom = (prev.y + prev.h - 2) + "px";
+        el.axisGuide.classList.add("is-on");
+      }
+
+      function createBlockEl(type, w, h, sketch, eraCls) {
+        var node = document.createElement("div");
+        node.className = "block type-" + type + (eraCls ? " " + eraCls : "") + (sketch ? " is-sketch" : " is-inked");
+        node.style.width = w.toFixed(1) + "px";
+        node.style.height = h + "px";
+        var html = '<div class="block-paint"></div><div class="block-sheen"></div><span class="mortise"></span>';
+        if (type !== "base" && sketch) html += '<span class="tenon"></span>';
+        if (type === "eave") html += '<span class="eave-wing left"><i class="lantern"></i></span><span class="eave-wing right"><i class="lantern"></i></span>';
+        node.innerHTML = html;
+        return node;
+      }
+
+      function resetVictoryVisuals() {
+        clearVictoryTimers();
+        state.victoryReady = false;
+        el.spire.classList.remove("is-on");
+        el.sealComplete.classList.remove("is-on");
+        el.victoryBar.classList.remove("is-on");
+        if (el.cranes) el.cranes.classList.remove("is-on");
+        el.rig.classList.remove("is-victory-zoom");
+        el.mountains.classList.remove("is-victory");
+      }
+
+      function startGame(presetFloors) {
+        closeOverlays();
+        stopLoop();
+        clearCollapseFx();
+        resetVictoryVisuals();
+        clearBannerQueue();
+        if (state.eraTimer) window.clearTimeout(state.eraTimer);
+        el.eraToast.classList.remove("is-on");
+
+        state.phase = "PLAYING";
+        state.blocks = [];
+        state.placedCount = 0;
+        state.floors = 0;
+        state.meters = 3.0;
+        state.combo = 0;
+        state.maxCombo = 0;
+        state.perfects = 0;
+        state.endlessMode = false;
+        state.active = null;
+        state.lastEraCls = "era-han";
+        state.passedLandmarks = [];
+        state.lockUntil = 0;
+        state.lastFrameTs = 0;
+        state.towerName = randomTowerName();
+        el.tower.innerHTML = "";
+        el.debris.innerHTML = "";
+        el.floats.innerHTML = "";
+
+        el.game.classList.add("is-active");
+        el.title.classList.remove("is-active");
+        resizeStage();
+        resetCameraInstant();
+
+        var baseEl = createBlockEl("base", CFG.BASE_W, CFG.BASE_H, false, "era-han");
+        baseEl.style.left = (CFG.STAGE_W / 2 - CFG.BASE_W / 2) + "px";
+        baseEl.style.bottom = "0px";
+        el.tower.appendChild(baseEl);
+        state.blocks.push({ cx: CFG.STAGE_W / 2, w: CFG.BASE_W, y: 0, h: CFG.BASE_H, type: "base", eraCls: "era-han", el: baseEl });
+
+        if (presetFloors && presetFloors > 0) prebuildFloors(presetFloors);
+
+        applySky(state.floors, false);
+        updateHud();
+        updateComboBadge(false);
+        el.tip.classList.toggle("is-hidden", !!save.tutorialDone || state.placedCount > 0);
+        spawnActive();
+        startLoop();
+      }
+
+      function prebuildFloors(countFloors) {
+        var total = countFloors * 3;
+        var w = 152;
+        for (var i = 0; i < total; i++) {
+          var prev = state.blocks[state.blocks.length - 1];
+          var spec = GAME_DATA.blockCycle[i % 3];
+          var era = getEraByFloor(Math.floor(i / 3));
+          var y = prev.y + prev.h;
+          var node = createBlockEl(spec.type, w, spec.h, false, era.cls);
+          node.style.left = (CFG.STAGE_W / 2 - w / 2).toFixed(1) + "px";
+          node.style.bottom = y + "px";
+          if (spec.type === "eave") node.classList.add("eave-open");
+          el.tower.appendChild(node);
+          state.blocks.push({ cx: CFG.STAGE_W / 2, w: w, y: y, h: spec.h, type: spec.type, eraCls: era.cls, el: node });
+          state.placedCount += 1;
+        }
+        state.floors = Math.floor(state.placedCount / 3);
+        state.meters = metersNow();
+        state.lastEraCls = getEraByFloor(state.floors).cls;
+        var lms = GAME_DATA.landmarks;
+        for (var j = 0; j < lms.length; j++) {
+          if (state.meters >= lms[j].meters) state.passedLandmarks.push(lms[j].id);
+        }
+        updateCamera();
+      }
+
+      function spawnActive() {
+        var prev = state.blocks[state.blocks.length - 1];
+        var spec = GAME_DATA.blockCycle[state.placedCount % 3];
+        var era = getEraByFloor(Math.floor(state.placedCount / 3));
+        var w = state.placedCount === 0 ? CFG.INIT_W : prev.w;
+        var hoverY = prev.y + prev.h + CFG.HOVER_GAP;
+        var minCx = Math.max(w * 0.35, prev.cx - 115);
+        var maxCx = Math.min(CFG.STAGE_W - w * 0.35, prev.cx + 115);
+        var dir = (state.placedCount % 2 === 1) ? 1 : -1;
+        var startCx = dir === 1 ? minCx : maxCx;
+        var node = createBlockEl(spec.type, w, spec.h, true, era.cls);
+        node.style.bottom = hoverY + "px";
+        node.style.left = (startCx - w / 2).toFixed(1) + "px";
+        el.tower.appendChild(node);
+        updateAxisGuide(prev, true);
+
+        if (era.cls !== state.lastEraCls) {
+          state.lastEraCls = era.cls;
+          showEraToast(era.notice);
+        }
+
+        state.active = {
+          type: spec.type,
+          eraCls: era.cls,
+          w: w,
+          h: spec.h,
+          cx: startCx,
+          y: hoverY,
+          landY: prev.y + prev.h,
+          dir: dir,
+          speed: Math.min(CFG.MAX_SPEED, CFG.BASE_SPEED + state.floors * CFG.SPEED_STEP),
+          minCx: minCx,
+          maxCx: maxCx,
+          el: node
+        };
+      }
+
+      function startLoop() {
+        stopLoop();
+        state.lastFrameTs = 0;
+        state.rafId = window.requestAnimationFrame(tick);
+      }
+
+      function stopLoop() {
+        if (state.rafId) {
+          try { window.cancelAnimationFrame(state.rafId); } catch (e) {}
+          state.rafId = 0;
+        }
+      }
+
+      function tick(ts) {
+        if (state.phase !== "PLAYING") return;
+        if (!state.lastFrameTs) state.lastFrameTs = ts;
+        var dt = Math.min(0.05, (ts - state.lastFrameTs) / 1000);
+        state.lastFrameTs = ts;
+        var a = state.active;
+        if (a) {
+          a.cx += a.dir * a.speed * dt;
+          if (a.cx >= a.maxCx) { a.cx = a.maxCx; a.dir = -1; }
+          else if (a.cx <= a.minCx) { a.cx = a.minCx; a.dir = 1; }
+          a.el.style.left = (a.cx - a.w / 2).toFixed(1) + "px";
+          var prev = state.blocks[state.blocks.length - 1];
+          var aligned = prev ? (Math.abs(a.cx - prev.cx) <= CFG.PERFECT_TOL) : false;
+          a.el.classList.toggle("is-aligned", aligned);
+          el.axisGuide.classList.toggle("is-aligned", aligned);
+          if (prev && prev.el) prev.el.classList.toggle("is-mortise-lit", aligned);
+        }
+        state.rafId = window.requestAnimationFrame(tick);
+      }
+
+      function spawnPerfectFx(cx, y) {
+        var ring = document.createElement("div");
+        ring.className = "perfect-ring";
+        ring.style.left = cx.toFixed(1) + "px";
+        ring.style.bottom = y + "px";
+        el.floats.appendChild(ring);
+        window.setTimeout(function () { if (ring.parentNode) ring.parentNode.removeChild(ring); }, 560);
+
+        var vectors = [[-34, -22], [-18, -36], [0, -40], [18, -36], [34, -22], [-26, -12], [26, -12]];
+        for (var i = 0; i < vectors.length; i++) {
+          var sp = document.createElement("span");
+          sp.className = "gold-spark";
+          sp.style.left = cx.toFixed(1) + "px";
+          sp.style.bottom = y + "px";
+          sp.style.setProperty("--sx", vectors[i][0] + "px");
+          sp.style.setProperty("--sy", vectors[i][1] + "px");
+          el.floats.appendChild(sp);
+          (function (node) {
+            window.setTimeout(function () { if (node.parentNode) node.parentNode.removeChild(node); }, 680);
+          })(sp);
+        }
+      }
+
+      function dropActiveBlock() {
+        if (state.phase !== "PLAYING" || !state.active) return;
+        var now = Date.now();
+        if (now < state.lockUntil) return;
+        state.lockUntil = now + CFG.INPUT_LOCK_MS;
+        if (!save.tutorialDone) {
+          save.tutorialDone = true;
+          persist();
+          el.tip.classList.add("is-hidden");
+        }
+
+        var curr = state.active;
+        var prev = state.blocks[state.blocks.length - 1];
+        if (prev && prev.el) prev.el.classList.remove("is-mortise-lit");
+        curr.el.classList.remove("is-aligned");
+        updateAxisGuide(null, false);
+
+        var dx = curr.cx - prev.cx;
+        var absDx = Math.abs(dx);
+        var newCx = curr.cx;
+        var newW = curr.w;
+        var isPerfect = false;
+        var isOutreach = false;
+        var isRegen = false;
+        var debris = null;
+
+        if (absDx <= CFG.PERFECT_TOL) {
+          isPerfect = true;
+          newCx = prev.cx;
+          state.combo += 1;
+          state.perfects += 1;
+          if (state.combo > state.maxCombo) state.maxCombo = state.combo;
+          var bonus = 0;
+          if (curr.type === "dougong") { bonus += 12; isOutreach = true; }
+          if (state.combo >= 3) { bonus += 6; isRegen = true; }
+          newW = Math.min(CFG.MAX_W, curr.w + bonus);
+        } else {
+          var currL = curr.cx - curr.w / 2;
+          var currR = curr.cx + curr.w / 2;
+          var prevL = prev.cx - prev.w / 2;
+          var prevR = prev.cx + prev.w / 2;
+          var ovL = Math.max(currL, prevL);
+          var ovR = Math.min(currR, prevR);
+          var ovW = ovR - ovL;
+          if (ovW < CFG.MIN_W) {
+            triggerCollapse(curr, dx);
+            return;
+          }
+          state.combo = 0;
+          var overR = currR - prevR;
+          var overL = prevL - currL;
+          if (curr.w - ovW >= 0.6) {
+            newW = ovW;
+            newCx = (ovL + ovR) / 2;
+            if (overR > 0.6) debris = { left: prevR, w: overR, dir: 1, y: curr.landY, h: curr.h, type: curr.type, eraCls: curr.eraCls };
+            else if (overL > 0.6) debris = { left: currL, w: overL, dir: -1, y: curr.landY, h: curr.h, type: curr.type, eraCls: curr.eraCls };
+          }
+        }
+        commitBlock(curr, prev, newCx, newW, isPerfect, isOutreach, isRegen, debris);
+      }
+
+      function pruneOldBlocksDom() {
+        if (state.placedCount <= CFG.PRUNE_THRESHOLD) return;
+        var cutoff = state.blocks.length - CFG.PRUNE_KEEP_BELOW;
+        for (var i = 0; i < cutoff; i++) {
+          var b = state.blocks[i];
+          if (b && b.el && b.el.parentNode) {
+            b.el.parentNode.removeChild(b.el);
+            b.el = null;
+          }
+        }
+      }
+
+      function commitBlock(curr, prev, newCx, newW, isPerfect, isOutreach, isRegen, debris) {
+        var node = curr.el;
+        var landY = prev.y + prev.h;
+        node.style.left = (newCx - newW / 2).toFixed(1) + "px";
+        node.style.width = newW.toFixed(1) + "px";
+        node.offsetHeight;
+        node.style.bottom = landY + "px";
+        node.classList.remove("is-sketch");
+        node.classList.add("is-inked");
+        if (curr.type === "eave") {
+          window.setTimeout(function () { node.classList.add("eave-open"); }, 90);
+        }
+
+        state.blocks.push({ cx: newCx, w: newW, y: landY, h: curr.h, type: curr.type, eraCls: curr.eraCls, el: node });
+        state.active = null;
+        state.placedCount += 1;
+        state.floors = Math.floor(state.placedCount / 3);
+        state.meters = metersNow();
+
+        if (debris) spawnDebris(debris);
+        var justFloorDone = state.placedCount % 3 === 0;
+        var willVictory = state.placedCount === CFG.VICTORY_BLOCKS && !state.endlessMode;
+        var redLines = (justFloorDone && !willVictory) ? ["第" + toCnNum(state.floors) + "层 · 落成"] : null;
+        if (isPerfect) {
+          node.classList.add("is-perfect");
+          window.setTimeout(function () { node.classList.remove("is-perfect"); }, 600);
+          spawnPerfectFx(newCx, landY);
+          SoundFX.perfect(state.combo);
+          safeVibrate(15);
+          var extra = [];
+          if (isOutreach) extra.push("斗拱出挑 +宽");
+          if (isRegen) extra.push("榫卯相生 +宽");
+          showFloat(landY + curr.h + 4, "严丝合缝", extra, redLines);
+        } else {
+          SoundFX.wood();
+          if (debris) SoundFX.splinter();
+          if (redLines) showFloat(landY + curr.h + 10, "", [], redLines);
+        }
+        if (justFloorDone) {
+          SoundFX.floorDone();
+          applySky(state.floors, false);
+        }
+
+        checkLandmarks(state.meters);
+        checkCodexUnlocks({ perfects: state.perfects, outreach: isOutreach });
+        updateHud();
+        updateComboBadge(isPerfect);
+        updateCamera();
+        pruneOldBlocksDom();
+
+        if (state.placedCount === CFG.VICTORY_BLOCKS && !state.endlessMode) {
+          triggerVictory();
+          return;
+        }
+        spawnActive();
+      }
+
+      function applyVictoryZoom() {
+        var top = state.blocks[state.blocks.length - 1];
+        var topY = top ? (top.y + top.h) : 760;
+        var fitScale = Math.min(1, (state.stageH * 0.68) / (topY + 95));
+        el.rig.classList.add("is-victory-zoom");
+        el.mountains.classList.add("is-victory");
+        el.rig.style.transform = "translateY(0px) scale(" + fitScale.toFixed(4) + ")";
+        el.mountains.style.transform = "translateY(0px)";
+      }
+
+      function finishVictoryCinematic() {
+        clearVictoryTimers();
+        state.victoryReady = true;
+        var top = state.blocks[state.blocks.length - 1];
+        if (top) {
+          el.spire.style.left = top.cx.toFixed(1) + "px";
+          el.spire.style.bottom = (top.y + top.h - 2) + "px";
+          el.spire.classList.add("is-on");
+        }
+        for (var i = 0; i < state.blocks.length; i++) {
+          if (state.blocks[i].type === "eave" && state.blocks[i].el) {
+            state.blocks[i].el.classList.add("eave-open");
+            state.blocks[i].el.classList.add("lantern-lit");
+          }
+        }
+        applySky(9, true);
+        applyVictoryZoom();
+        if (el.cranes) el.cranes.classList.add("is-on");
+        el.sealComplete.classList.add("is-on");
+        el.victoryBar.classList.add("is-on");
+      }
+
+      function triggerVictory() {
+        state.phase = "VICTORY";
+        state.victoryStartedAt = Date.now();
+        state.victoryReady = false;
+        stopLoop();
+        clearVictoryTimers();
+        updateAxisGuide(null, false);
+        checkCodexUnlocks({ perfects: state.perfects, outreach: false });
+        SoundFX.victory();
+
+        var top = state.blocks[state.blocks.length - 1];
+        el.spire.style.left = top.cx.toFixed(1) + "px";
+        el.spire.style.bottom = (top.y + top.h - 2) + "px";
+        el.spire.classList.remove("is-on");
+        el.spire.offsetHeight;
+        el.spire.classList.add("is-on");
+
+        var eaves = [];
+        for (var i = 0; i < state.blocks.length; i++) {
+          if (state.blocks[i].type === "eave" && state.blocks[i].el) eaves.push(state.blocks[i].el);
+        }
+        for (var k = 0; k < eaves.length; k++) {
+          (function (eaveEl, idx) {
+            state.victoryTimers.push(window.setTimeout(function () { eaveEl.classList.add("lantern-lit"); }, 400 + idx * 120));
+          })(eaves[k], k);
+        }
+        state.victoryTimers.push(window.setTimeout(function () { applySky(9, true); applyVictoryZoom(); if (el.cranes) el.cranes.classList.add("is-on"); }, 1600));
+        state.victoryTimers.push(window.setTimeout(function () { el.sealComplete.classList.add("is-on"); }, 2600));
+        state.victoryTimers.push(window.setTimeout(function () { state.victoryReady = true; el.victoryBar.classList.add("is-on"); }, 3000));
+      }
+
+      function continueEndless() {
+        if (state.phase !== "VICTORY") return;
+        resetVictoryVisuals();
+        state.endlessMode = true;
+        state.phase = "PLAYING";
+        applySky(state.floors, false);
+        updateCamera();
+        spawnActive();
+        startLoop();
+      }
+
+      function spawnDebris(d) {
+        var node = createBlockEl(d.type, d.w, d.h, false, d.eraCls);
+        node.classList.add("debris");
+        node.classList.add(d.dir === 1 ? "debris-right" : "debris-left");
+        node.style.left = d.left.toFixed(1) + "px";
+        node.style.bottom = d.y + "px";
+        el.debris.appendChild(node);
+        window.setTimeout(function () { if (node.parentNode) node.parentNode.removeChild(node); }, 820);
+      }
+
+      function showFloat(yPos, goldText, extraLines, redLines) {
+        var group = document.createElement("div");
+        group.className = "float-group";
+        group.style.bottom = yPos + "px";
+        var html = "";
+        if (goldText) html += '<div class="float-gold">' + goldText + "</div>";
+        var greens = extraLines || [];
+        for (var i = 0; i < greens.length; i++) html += '<div class="float-green">' + greens[i] + "</div>";
+        var reds = redLines || [];
+        for (var j = 0; j < reds.length; j++) html += '<div class="float-red">' + reds[j] + "</div>";
+        if (!html) return;
+        group.innerHTML = html;
+        el.floats.appendChild(group);
+        window.setTimeout(function () { if (group.parentNode) group.parentNode.removeChild(group); }, 1000);
+      }
+
+      function triggerCollapse(curr, dx) {
+        state.phase = "COLLAPSE";
+        state.active = null;
+        state.combo = 0;
+        updateComboBadge(false);
+        updateAxisGuide(null, false);
+        curr.el.classList.add(dx >= 0 ? "fall-right" : "fall-left");
+        SoundFX.collapse();
+        safeVibrate(60);
+        el.game.classList.add("is-shaking");
+        window.setTimeout(function () { el.game.classList.remove("is-shaking"); }, 320);
+
+        var fallen = state.blocks.filter(function (b) { return b.type !== "base" && b.el; }).slice(-12).reverse();
+        for (var i = 0; i < fallen.length; i++) {
+          (function (block, idx) {
+            window.setTimeout(function () {
+              if (block.el) block.el.classList.add(idx % 2 === 0 ? "fall-left" : "fall-right");
+            }, 80 + idx * 40);
+          })(fallen[i], i);
+        }
+        window.setTimeout(showCollapseWord, 300);
+        window.setTimeout(finalizeResult, 1200);
+      }
+
+      function showCollapseWord() {
+        clearCollapseFx();
+        var fx = document.createElement("div");
+        fx.className = "collapse-fx";
+        fx.innerHTML = '<div class="collapse-word">塌</div><span class="ink-dot d1"></span><span class="ink-dot d2"></span><span class="ink-dot d3"></span><span class="ink-dot d4"></span><span class="ink-dot d5"></span><span class="ink-dot d6"></span>';
+        el.stage.appendChild(fx);
+      }
+
+      function finalizeResult() {
+        clearCollapseFx();
+        el.victoryBar.classList.remove("is-on");
+        state.phase = "RESULT";
+        stopLoop();
+        var meters = metersNow();
+        var floorText;
+        if (state.placedCount === 0) floorText = "初动土木";
+        else if (state.floors === 0) floorText = "未满一层";
+        else floorText = "第" + toCnNum(state.floors) + "层";
+
+        var lm = getHighestLandmark(meters);
+        var rank = getRank(state.floors);
+        el.resName.textContent = state.towerName;
+        el.resFloors.textContent = floorText;
+        el.resMeters.textContent = meters.toFixed(1) + " 米";
+        el.resPerfects.textContent = toCnNum(state.perfects) + "次";
+        el.resCombo.textContent = toCnNum(state.maxCombo) + "连";
+        el.resLandmark.textContent = lm ? ("已超越 " + lm.name) : "初立基业";
+        if (el.resNextHint) el.resNextHint.textContent = buildNextHint(meters);
+        el.resRank.textContent = rank.name;
+        el.resNote.textContent = rank.note;
+        if (el.resTower) el.resTower.innerHTML = buildTowerShadowSvg();
+        if (el.shareBox) el.shareBox.classList.remove("is-on");
+        if (el.shareText) {
+          var shareLines = "我在《榫卯登天》营建" + state.towerName + "，成" + (state.floors > 0 ? toCnNum(state.floors) + "层" : "未满一层") + "、高 " + meters.toFixed(1) + " 米";
+          shareLines += lm ? ("，已超越" + lm.name + "！") : "，初立基业。";
+          el.shareText.textContent = shareLines;
+        }
+
+        var isNewBest = state.placedCount > 0 && meters > save.best.meters;
+        if (state.placedCount > 0) {
+          if (state.floors > save.best.floors) save.best.floors = state.floors;
+          if (meters > save.best.meters) save.best.meters = meters;
+          if (state.perfects > save.best.perfects) save.best.perfects = state.perfects;
+          if (state.maxCombo > save.best.maxCombo) save.best.maxCombo = state.maxCombo;
+        }
+        save.tutorialDone = true;
+        persist();
+        el.stampNew.classList.remove("is-on");
+        if (isNewBest) {
+          el.stampNew.offsetHeight;
+          el.stampNew.classList.add("is-on");
+        }
+        el.overlayResult.classList.add("is-open");
+      }
+
+      function updateHud() {
+        var era = getEraByFloor(state.floors);
+        el.hudFloor.textContent = state.floors === 0 ? "未满一层" : ("第" + toCnNum(state.floors) + "层");
+        el.hudEra.textContent = era.tag;
+        el.hudMeters.textContent = state.meters.toFixed(1) + " 米";
+      }
+
+      function updateComboBadge(pop) {
+        if (state.combo >= 2) {
+          el.hudCombo.textContent = "「" + toCnNum(state.combo) + "连」";
+          el.hudCombo.classList.add("is-on");
+          if (pop) {
+            el.hudCombo.classList.remove("is-pop");
+            el.hudCombo.offsetHeight;
+            el.hudCombo.classList.add("is-pop");
+          }
+        } else {
+          el.hudCombo.classList.remove("is-on");
+        }
+      }
+
+      function pauseGame() {
+        if (state.phase !== "PLAYING") return;
+        state.phase = "PAUSED";
+        stopLoop();
+        el.overlayPause.classList.add("is-open");
+      }
+
+      function resumeGame() {
+        if (state.phase !== "PAUSED") return;
+        el.overlayPause.classList.remove("is-open");
+        state.phase = "PLAYING";
+        startLoop();
+      }
+
+      function goHome() {
+        stopLoop();
+        closeOverlays();
+        clearCollapseFx();
+        resetVictoryVisuals();
+        clearBannerQueue();
+        updateAxisGuide(null, false);
+        state.phase = "TITLE";
+        state.active = null;
+        el.title.classList.add("is-active");
+        el.game.classList.remove("is-active");
+        refreshTitle();
+      }
+
+      function closeOverlays() {
+        el.overlayPause.classList.remove("is-open");
+        el.overlayResult.classList.remove("is-open");
+        el.overlayCodex.classList.remove("is-open");
+      }
+
+      function refreshTitle() {
+        var b = save.best;
+        if (b.meters > 0) {
+          el.titleBest.classList.remove("is-hidden");
+          el.titleBest.textContent = b.floors > 0
+            ? "最高纪录：第" + toCnNum(b.floors) + "层 · " + b.meters.toFixed(1) + " 米"
+            : "最高纪录：高 " + b.meters.toFixed(1) + " 米";
+        } else {
+          el.titleBest.classList.add("is-hidden");
+        }
+        refreshCodexBadge();
+      }
+
+      function syncMuteButton() {
+        SoundFX.muted = save.muted;
+        var text = save.muted ? "寂" : "声";
+        [el.btnMute, el.btnMuteTitle].forEach(function (btn) {
+          if (!btn) return;
+          btn.textContent = text;
+          btn.classList.toggle("is-off", save.muted);
+        });
+      }
+
+      function toggleMute(e) {
+        e.stopPropagation();
+        save.muted = !save.muted;
+        persist();
+        syncMuteButton();
+        if (!save.muted) SoundFX.init();
+      }
+
+      el.stage.addEventListener("pointerdown", function (e) {
+        if (e.target && e.target.closest && e.target.closest("button")) return;
+        SoundFX.init();
+        if (e.pointerType === "touch") HAS_TOUCHED = true;
+        if (state.phase === "PLAYING") dropActiveBlock();
+        else if (state.phase === "VICTORY" && !state.victoryReady && Date.now() - state.victoryStartedAt > 280) finishVictoryCinematic();
+      }, false);
+
+      document.getElementById("btnStart").addEventListener("click", function (e) { e.stopPropagation(); SoundFX.init(); SoundFX.tap(); startGame(0); }, false);
+      document.getElementById("btnCodex").addEventListener("click", function (e) { e.stopPropagation(); SoundFX.tap(); openCodex(); }, false);
+      el.btnMute.addEventListener("pointerdown", function (e) { e.stopPropagation(); }, false);
+      el.btnMute.addEventListener("click", toggleMute, false);
+      el.btnMuteTitle.addEventListener("click", toggleMute, false);
+      el.btnPause.addEventListener("pointerdown", function (e) { e.stopPropagation(); }, false);
+      el.btnPause.addEventListener("click", function (e) { e.stopPropagation(); pauseGame(); }, false);
+      document.getElementById("btnResume").addEventListener("click", function (e) { e.stopPropagation(); SoundFX.tap(); resumeGame(); }, false);
+      document.getElementById("btnRestartFromPause").addEventListener("click", function (e) { e.stopPropagation(); SoundFX.init(); SoundFX.tap(); startGame(0); }, false);
+      document.getElementById("btnHomeFromPause").addEventListener("click", function (e) { e.stopPropagation(); SoundFX.tap(); goHome(); }, false);
+      document.getElementById("btnAgain").addEventListener("click", function (e) { e.stopPropagation(); SoundFX.init(); SoundFX.tap(); startGame(0); }, false);
+      document.getElementById("btnCodexFromResult").addEventListener("click", function (e) { e.stopPropagation(); SoundFX.tap(); openCodex(); }, false);
+      document.getElementById("btnHomeFromResult").addEventListener("click", function (e) { e.stopPropagation(); SoundFX.tap(); goHome(); }, false);
+      document.getElementById("btnShare").addEventListener("click", function (e) {
+        e.stopPropagation();
+        SoundFX.tap();
+        if (el.shareBox) el.shareBox.classList.toggle("is-on");
+      }, false);
+      document.getElementById("btnJudgeCodex").addEventListener("click", function (e) {
+        e.stopPropagation();
+        SoundFX.init();
+        for (var i = 0; i < GAME_DATA.codex.length; i++) {
+          var cid = GAME_DATA.codex[i].id;
+          if (!hasCodex(cid)) save.codex.push(cid);
+        }
+        persist();
+        refreshCodexBadge();
+        SoundFX.tap();
+        openCodex();
+      }, false);
+      document.getElementById("btnCloseCodex").addEventListener("click", function (e) { e.stopPropagation(); SoundFX.tap(); el.overlayCodex.classList.remove("is-open"); }, false);
+      el.overlayCodex.addEventListener("click", function (e) {
+        if (e.target === el.overlayCodex) el.overlayCodex.classList.remove("is-open");
+      }, false);
+      document.getElementById("btnVictoryResult").addEventListener("click", function (e) { e.stopPropagation(); finalizeResult(); }, false);
+      document.getElementById("btnContinueEndless").addEventListener("click", function (e) { e.stopPropagation(); SoundFX.tap(); continueEndless(); }, false);
+
+      var titleTapCount = 0;
+      var titleTapReset = 0;
+      var judgeBar = document.getElementById("judgeBar");
+      document.getElementById("titleBig").addEventListener("click", function (e) {
+        e.stopPropagation();
+        if (titleTapReset) window.clearTimeout(titleTapReset);
+        titleTapCount += 1;
+        if (titleTapCount >= 5) {
+          titleTapCount = 0;
+          if (judgeBar) judgeBar.classList.toggle("is-on");
+        } else {
+          titleTapReset = window.setTimeout(function () { titleTapCount = 0; }, 1600);
+        }
+      }, false);
+      document.getElementById("btnJudgeFloor8").addEventListener("click", function (e) {
+        e.stopPropagation();
+        SoundFX.init();
+        SoundFX.tap();
+        startGame(8);
+      }, false);
+      document.getElementById("btnJudgeReset").addEventListener("click", function (e) {
+        e.stopPropagation();
+        var keepMuted = save.muted;
+        save.best.floors = 0;
+        save.best.meters = 0;
+        save.best.perfects = 0;
+        save.best.maxCombo = 0;
+        save.codex = [];
+        save.tutorialDone = false;
+        save.muted = keepMuted;
+        persist();
+        refreshTitle();
+        refreshCodexBadge();
+        SoundFX.tap();
+      }, false);
+
+      document.addEventListener("keydown", function (e) {
+        var key = e.key || "";
+        if (el.overlayCodex.classList.contains("is-open")) {
+          if (key === "Escape") el.overlayCodex.classList.remove("is-open");
+          return;
+        }
+        if (key === " " || key === "Spacebar" || key === "Enter") {
+          if (state.phase === "TITLE" || state.phase === "RESULT") {
+            e.preventDefault(); SoundFX.init(); startGame(0);
+          } else if (state.phase === "PAUSED") {
+            e.preventDefault(); resumeGame();
+          } else if (state.phase === "PLAYING") {
+            e.preventDefault(); dropActiveBlock();
+          } else if (state.phase === "VICTORY" && !state.victoryReady && Date.now() - state.victoryStartedAt > 280) {
+            e.preventDefault(); finishVictoryCinematic();
+          }
+        } else if (key === "Escape") {
+          if (state.phase === "PAUSED") resumeGame();
+          else if (state.phase === "PLAYING") pauseGame();
+        }
+      }, false);
+
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden && state.phase === "PLAYING") pauseGame();
+      }, false);
+      window.addEventListener("resize", resizeStage, false);
+      window.addEventListener("orientationchange", function () { window.setTimeout(resizeStage, 200); }, false);
+
+      syncMuteButton();
+      refreshTitle();
+      resizeStage();
+
+      return { state: state, save: save, startGame: startGame };
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+# Unrelated file in local workspace
+aether-core-3d.html
+
+# Local drafts, promo checklist, and raw screen recording
+榫卯登天海报底稿.png
+小红书文案与提交清单.txt
+榫卯登天核心玩法录屏.mp4
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
